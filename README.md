@@ -14,6 +14,13 @@ Open the live link, then use the **Style** bar at the bottom of the page to swit
 
 Add the direct-link ending to the site address to open a specific style, for example `…/edlow-redesign/?style=daylight`.
 
+## Design concepts
+
+| Concept | Link ending | Status |
+| --- | --- | --- |
+| A: Current design (three colour styles) | `/` | Full site |
+| B: Defense-tech (black, technical, interactive footprint globe) | `/concept-defense/` | Homepage; links into the current site’s inner pages |
+
 ## What's in it
 
 | File | What it is |
