@@ -10,11 +10,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Edlow International Company">
 <meta property="og:description" content="Since 1957, the safe transport of nuclear material for more than 100 clients in 50 countries.">
-<meta property="og:image" content="https://edlow.com/sites/default/files/slides/slide_1.jpg">
+<meta property="og:image" content="https://rashadphotography3-bot.github.io/edlow-redesign/assets/img/ship-at-sea.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Edlow International Company","url":"https://edlow.com","foundingDate":"1957","telephone":"+1-202-483-4959","address":{"@type":"PostalAddress","streetAddress":"1828 L Street NW, Suite 404","addressLocality":"Washington","addressRegion":"DC","postalCode":"20036","addressCountry":"US"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <meta name="robots" content="noindex, nofollow">
 <script>(()=>{const d=document.documentElement,ok=['midnight','edlow','daylight'];let t=new URLSearchParams(location.search).get('style');if(!ok.includes(t)){try{t=localStorage.getItem('edlow-style')}catch(e){}}d.dataset.theme=ok.includes(t)?t:'midnight';try{localStorage.setItem('edlow-style',d.dataset.theme)}catch(e){}d.classList.add('js')})()</script>
 <link rel="stylesheet" href="assets/site.css">
@@ -72,7 +72,7 @@
     <figure class="hero-media rv" style="--d:.45s">
       <div class="hero-card">
         <div class="crop" style="--nw:562;--x:0;--y:0;--w:562;--h:212">
-          <img src="https://edlow.com/sites/default/files/slides/slide_1.jpg" alt="A tanker ship at sea, managed as part of a nuclear fuel cycle shipment" fetchpriority="high">
+          <img src="assets/img/ship-at-sea.jpg" alt="A tanker ship at sea, managed as part of a nuclear fuel cycle shipment" fetchpriority="high">
         </div>
       </div>
       <figcaption><span class="live"></span>Transport management of the nuclear fuel cycle</figcaption>
@@ -94,7 +94,7 @@
   <div class="wrap">
     <div class="lead-grid">
       <div class="film rv" id="film">
-        <video id="jackVideo" preload="metadata" playsinline src="https://edlow.com/themes/theme493/videos/jackedlow.mp4#t=12" aria-label="Video: Jack Edlow, President of Edlow International, on the company's work"></video>
+        <video id="jackVideo" preload="metadata" playsinline src="assets/video/jack-edlow.mp4#t=12" aria-label="Video: Jack Edlow, President of Edlow International, on the company's work"></video>
         <button class="play" id="play" aria-label="Play video: a message from Jack Edlow, 2 minutes 43 seconds">
           <span class="pchip"><span class="live"></span>A message from our President · 2:43</span>
           <span class="pbtn"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
@@ -105,7 +105,7 @@
         <h2 class="rv" style="--d:.06s">Led by Jack Edlow <em class="s">since 1969.</em></h2>
         <p class="lead-bio rv" style="--d:.12s">Jack Edlow is President of Edlow International. A graduate of George Washington University, he joined the company in 1969 and played a central part in its growth into the world's leading shipper of nuclear material.</p>
         <div class="sig rv" style="--d:.18s">
-          <div class="avatar ph"><div class="crop" style="--nw:339;--x:149;--y:0;--w:150;--h:150"><img src="https://edlow.com/themes/theme493/images/jack-edlow.png" alt="" loading="lazy"></div></div>
+          <div class="avatar ph"><div class="crop" style="--nw:339;--x:149;--y:0;--w:150;--h:150"><img src="assets/img/jack-edlow.png" alt="" loading="lazy"></div></div>
           <div><b>Jack Edlow</b><span>President, Edlow International</span></div>
           <a href="history/" class="link">Our story <span class="arr">→</span></a>
         </div>
@@ -133,7 +133,7 @@
           </div>
         </a>
         <a class="event photo rv" style="--d:.12s" href="news/patram-2025-san-antonio/">
-          <img src="https://edlow.com/sites/default/files/images/patram%20photo.jpg" alt="Attendees seated at tables at the 2025 PATRAM Conference in San Antonio, Texas" loading="lazy">
+          <img src="assets/img/patram-2025.jpg" alt="Attendees seated at tables at the 2025 PATRAM Conference in San Antonio, Texas" loading="lazy">
           <div class="ev-body">
             <div class="ev-top"><span class="chip">Conference</span><time datetime="2025-08-18">August 2025 · San Antonio</time></div>
             <h3>Edlow International at PATRAM 2025, the leading forum on packaging and transporting radioactive materials</h3>
@@ -178,16 +178,16 @@
       <p class="lede rv" style="--d:.12s">By sea, rail, road and air, we choose the most direct, secure and cost-effective route for every shipment and oversee it from start to finish.</p>
     </div>
     <div class="row">
-      <figure class="tile rv" style="--ar:2.073"><div class="crop" style="--nw:562;--x:0;--y:75;--w:400;--h:193"><img src="https://edlow.com/sites/default/files/slides/slide_3.jpg" alt="Trucks carrying shipping containers, with escorts" loading="lazy"></div><figcaption><b>Road</b><span>Escorted transport for private and government clients</span></figcaption></figure>
-      <figure class="tile rv" style="--ar:1.12;--d:.06s"><div class="crop" style="--nw:562;--x:262;--y:0;--w:300;--h:268"><img src="https://edlow.com/sites/default/files/slides/slide_2.jpg" alt="A red freight locomotive" loading="lazy"></div><figcaption><b>Rail</b></figcaption></figure>
-      <figure class="tile rv" style="--ar:2.136;--d:.12s"><div class="crop" style="--nw:562;--x:0;--y:0;--w:470;--h:220"><img src="https://edlow.com/sites/default/files/slides/slide_6.jpg" alt="A large cargo aircraft with its nose open for loading" loading="lazy"></div><figcaption><b>Air</b><span>Time-critical isotopes and special cargo</span></figcaption></figure>
+      <figure class="tile rv" style="--ar:2.073"><div class="crop" style="--nw:562;--x:0;--y:75;--w:400;--h:193"><img src="assets/img/trucks-containers.jpg" alt="Trucks carrying shipping containers, with escorts" loading="lazy"></div><figcaption><b>Road</b><span>Escorted transport for private and government clients</span></figcaption></figure>
+      <figure class="tile rv" style="--ar:1.12;--d:.06s"><div class="crop" style="--nw:562;--x:262;--y:0;--w:300;--h:268"><img src="assets/img/red-locomotive.jpg" alt="A red freight locomotive" loading="lazy"></div><figcaption><b>Rail</b></figcaption></figure>
+      <figure class="tile rv" style="--ar:2.136;--d:.12s"><div class="crop" style="--nw:562;--x:0;--y:0;--w:470;--h:220"><img src="assets/img/cargo-aircraft.jpg" alt="A large cargo aircraft with its nose open for loading" loading="lazy"></div><figcaption><b>Air</b><span>Time-critical isotopes and special cargo</span></figcaption></figure>
     </div>
     <div class="row">
-      <figure class="tile rv" style="--ar:2.009"><div class="crop" style="--nw:562;--x:120;--y:0;--w:442;--h:220"><img src="https://edlow.com/sites/default/files/slides/slide_5_0.jpg" alt="A locomotive pulling flatcars loaded with containers" loading="lazy"></div><figcaption><b>Cross-country rail</b><span>Coverage across six continents</span></figcaption></figure>
-      <figure class="tile rv" style="--ar:2.497;--d:.06s"><div class="crop" style="--nw:562;--x:100;--y:0;--w:462;--h:185"><img src="https://edlow.com/sites/default/files/slides/slide_7.jpg" alt="Ships in harbor at sunset" loading="lazy"></div><figcaption><b>Ocean freight</b><span>Setting the standard since 1957</span></figcaption></figure>
+      <figure class="tile rv" style="--ar:2.009"><div class="crop" style="--nw:562;--x:120;--y:0;--w:442;--h:220"><img src="assets/img/csx-locomotive.jpg" alt="A locomotive pulling flatcars loaded with containers" loading="lazy"></div><figcaption><b>Cross-country rail</b><span>Coverage across six continents</span></figcaption></figure>
+      <figure class="tile rv" style="--ar:2.497;--d:.06s"><div class="crop" style="--nw:562;--x:100;--y:0;--w:462;--h:185"><img src="assets/img/harbor-sunset.jpg" alt="Ships in harbor at sunset" loading="lazy"></div><figcaption><b>Ocean freight</b><span>Setting the standard since 1957</span></figcaption></figure>
     </div>
     <div class="row">
-      <figure class="tile rv" style="--ar:7.842"><div class="crop" style="--nw:941;--x:0;--y:0;--w:941;--h:120"><img src="https://edlow.com/sites/default/files/service-banner2.jpg" alt="Container cranes at a port at night" loading="lazy"></div><figcaption><b>Port handling</b><span>Rate negotiation, packaging and security</span></figcaption></figure>
+      <figure class="tile rv" style="--ar:7.842"><div class="crop" style="--nw:941;--x:0;--y:0;--w:941;--h:120"><img src="assets/img/port-cranes-banner.jpg" alt="Container cranes at a port at night" loading="lazy"></div><figcaption><b>Port handling</b><span>Rate negotiation, packaging and security</span></figcaption></figure>
     </div>
     <div class="modes-more rv"><a class="link" href="#services">See what we handle at every stage <span class="arr">→</span></a></div>
   </div>
@@ -275,9 +275,9 @@
     <h2 class="rv" style="--d:.06s">Our <em class="s">doors</em> are always open.</h2>
     <p class="lede rv" style="--d:.12s">Get in touch to learn about our services, meet our staff, or talk to us as a customer.</p>
     <div class="team-grid">
-      <div class="person rv"><div class="avatar ph"><div class="crop" style="--nw:339;--x:149;--y:0;--w:150;--h:150"><img src="https://edlow.com/themes/theme493/images/jack-edlow.png" alt="Jack Edlow" loading="lazy"></div></div><h3>Jack Edlow</h3><p>President</p></div>
-      <div class="person rv" style="--d:.05s"><div class="avatar ph"><div class="crop" style="--nw:339;--x:189;--y:2;--w:150;--h:150"><img src="https://edlow.com/themes/theme493/images/rusell_nealy1.png" alt="Russell Neely" loading="lazy"></div></div><h3>Russell Neely</h3><p>Chief Operating Officer</p><a href="mailto:rneely@edlow.com">rneely@edlow.com ↗</a></div>
-      <div class="person rv" style="--d:.1s"><div class="avatar ph"><div class="crop" style="--nw:339;--x:129;--y:5;--w:150;--h:150"><img src="https://edlow.com/themes/theme493/images/marlina-conde.png" alt="Marilena Conde" loading="lazy"></div></div><h3>Marilena Conde</h3><p>Vice President, Business Logistics &amp; Air Transport</p><a href="mailto:mconde@edlow.com">mconde@edlow.com ↗</a></div>
+      <div class="person rv"><div class="avatar ph"><div class="crop" style="--nw:339;--x:149;--y:0;--w:150;--h:150"><img src="assets/img/jack-edlow.png" alt="Jack Edlow" loading="lazy"></div></div><h3>Jack Edlow</h3><p>President</p></div>
+      <div class="person rv" style="--d:.05s"><div class="avatar ph"><div class="crop" style="--nw:339;--x:189;--y:2;--w:150;--h:150"><img src="assets/img/russell-neely.png" alt="Russell Neely" loading="lazy"></div></div><h3>Russell Neely</h3><p>Chief Operating Officer</p><a href="mailto:rneely@edlow.com">rneely@edlow.com ↗</a></div>
+      <div class="person rv" style="--d:.1s"><div class="avatar ph"><div class="crop" style="--nw:339;--x:129;--y:5;--w:150;--h:150"><img src="assets/img/marilena-conde.png" alt="Marilena Conde" loading="lazy"></div></div><h3>Marilena Conde</h3><p>Vice President, Business Logistics &amp; Air Transport</p><a href="mailto:mconde@edlow.com">mconde@edlow.com ↗</a></div>
       <div class="person rv" style="--d:.15s"><div class="avatar">FO</div><h3>Franchone Oshinowo</h3><p>Vice President, Operations</p><a href="mailto:foshinowo@edlow.com">foshinowo@edlow.com ↗</a></div>
       <div class="person rv"><div class="avatar">DE</div><h3>David Edlow</h3><p>Director, International Relations</p><a href="mailto:dedlow@edlow.com">dedlow@edlow.com ↗</a></div>
       <div class="person rv" style="--d:.05s"><div class="avatar">JM</div><h3>Jeff Martinson</h3><p>Controller</p><a href="mailto:jmartinson@edlow.com">jmartinson@edlow.com ↗</a></div>

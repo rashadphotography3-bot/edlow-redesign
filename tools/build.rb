@@ -11,7 +11,9 @@ require 'json'
 require 'cgi'
 
 ROOT = File.expand_path('..', __dir__)
-IMG = 'https://edlow.com/sites/default/files'
+IMG = '@@IMG@@' # placeholder for assets/img, resolved for each page by write()
+# The site's public address. Update this when the site moves to edlow.com.
+SITE = 'https://rashadphotography3-bot.github.io/edlow-redesign/'
 require_relative 'data/services'
 
 LOGO = '<svg viewBox="0 0 38 36" fill="currentColor" aria-hidden="true"><path d="M0 2.5h27V0l11 6-11 6V9.5H0z"/><path d="M0 14.5h27V12l11 6-11 6v-2.5H0z"/><path d="M0 26.5h27V24l11 6-11 6v-2.5H0z"/></svg>'
@@ -37,13 +39,13 @@ NEWS = [
     slug: 'patram-2025-san-antonio', kind: 'Conference', date: 'August 2025', iso: '2025-08-18', place: 'San Antonio, Texas',
     title: 'Edlow International at PATRAM 2025, the leading global forum on packaging and transporting radioactive materials',
     summary: 'Edlow International took part in PATRAM 2025, which brings together regulators, industry, government and researchers to discuss the packaging and transport of radioactive materials.',
-    image: "#{IMG}/images/patram%20photo.jpg", image_alt: 'Attendees seated at tables at the 2025 PATRAM Conference in San Antonio, Texas',
+    image: "#{IMG}/patram-2025.jpg", image_alt: 'Attendees seated at tables at the 2025 PATRAM Conference in San Antonio, Texas',
     list: [[5, 7]] },
   { src: 'making-waves-edlow-international-current-intern-elliot-irwin-also-champion-swimmer',
     slug: 'intern-elliott-irwin-champion-swimmer', kind: 'People', date: 'March 2025', iso: '2025-03-01', place: nil,
     title: 'Making waves at Edlow International: intern Elliott Irwin is also a champion swimmer',
     summary: 'Intern Elliott Irwin set a National Championship record in the 50 butterfly at the National Invitational Championships.',
-    image: "#{IMG}/images/IMG_5345%282%29.PNG", image_alt: 'Elliott Irwin', image_contain: true,
+    image: "#{IMG}/elliott-irwin.jpg", image_alt: 'Elliott Irwin', image_contain: true,
     extra: [
       { t: 'p', text: 'In the overall point tally he was also ranked first, by one point, as the competition’s high point scorer.' },
       { t: 'h3', text: 'Times and places' },
@@ -55,7 +57,7 @@ NEWS = [
     slug: 'marilena-conde-40-years', kind: 'People', date: 'February 2025', iso: '2025-02-01', place: nil,
     title: 'Celebrating 40 years of dedication with Marilena Conde',
     summary: 'Marilena Conde joined Edlow International in 1985. We gathered to celebrate her 40 years of exceptional service.',
-    image: "#{IMG}/images/marilena%2040th%20year%20of%20service%20dinner%20updated.jpg", image_alt: 'The Edlow International team at Marilena Conde’s 40th anniversary dinner' },
+    image: "#{IMG}/marilena-40-years.jpg", image_alt: 'The Edlow International team at Marilena Conde’s 40th anniversary dinner' },
   { src: 'vice-president-operations-franchone-oshinowo-leads-transportation-planning-and-implementation-w',
     slug: 'franchone-oshinowo-nei-working-group', kind: 'Industry', date: 'August 2020', iso: '2020-08-01', place: nil,
     title: 'Franchone Oshinowo leads the Transportation Planning and Implementation working group',
@@ -211,7 +213,7 @@ def contact_band(up, heading, service = nil)
       </div>
       <div class="rv" style="--d:.12s">
         <div class="cta-person">
-          <div class="avatar ph"><div class="crop" style="--nw:339;--x:129;--y:5;--w:150;--h:150"><img src="https://edlow.com/themes/theme493/images/marlina-conde.png" alt="Marilena Conde" loading="lazy"></div></div>
+          <div class="avatar ph"><div class="crop" style="--nw:339;--x:129;--y:5;--w:150;--h:150"><img src="#{IMG}/marilena-conde.png" alt="Marilena Conde" loading="lazy"></div></div>
           <div><b>Marilena Conde</b><span>Vice President, Business Logistics &amp; Air Transport</span><a href="tel:+12024834959">+1 202-483-4959</a><a href="mailto:mconde@edlow.com">mconde@edlow.com</a></div>
         </div>
         <div class="cta-actions">
@@ -486,19 +488,26 @@ end
 
 # ---------------------------------------------------------------- build
 home = File.read(File.join(ROOT, 'index.html'), encoding: 'UTF-8')
-fonts = home[/<link href="https:\/\/fonts\.googleapis\.com\/css2[^>]+>/] or abort 'fonts link not found in index.html'
-fonts = %Q{<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n#{fonts}}
 styler = home[/<div class="styler".*?<\/div>/m] or abort 'style switcher not found in index.html'
+fonts = nil # fonts are self-hosted in assets/fonts; the link is written per page below
 
-def write(path, html, fonts, styler)
+# Resolves the media placeholder (IMG) and the font link for a page's depth.
+# Share-preview images (og:image) need a full web address, so they use SITE.
+def write(path, html, _fonts, styler)
   FileUtils.mkdir_p(File.dirname(path))
-  File.write(path, html.sub('<!--FONTS-->', fonts).sub('<!--STYLER-->', styler))
+  depth = path.sub(ROOT + '/', '').count('/')
+  up = '../' * depth
+  font_links = %Q{<link rel="preload" href="#{up}assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="#{up}assets/fonts/geist-normal-latin.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="#{up}assets/fonts/fonts.css">}
+  html = html.gsub(%Q{<meta property="og:image" content="#{IMG}/}, %Q{<meta property="og:image" content="#{SITE}assets/img/})
+             .gsub("#{IMG}/", "#{up}assets/img/")
+  raise "unresolved media in #{path}" if html.include?(IMG)
+  File.write(path, html.sub('<!--FONTS-->', font_links).sub('<!--STYLER-->', styler))
   puts path.sub(ROOT + '/', '')
 end
 
 SERVICES.each do |s|
   up = '../../'
-  html = layout(up: up, title: strip_tags(s[:name]), desc: s[:lede], image: s[:photo] ? s[:photo][:src] : "#{IMG}/slides/slide_1.jpg",
+  html = layout(up: up, title: strip_tags(s[:name]), desc: s[:lede], image: s[:photo] ? s[:photo][:src] : "#{IMG}/ship-at-sea.jpg",
                 active: 'services', contact: s[:key], body: service_body(s, up), body_class: 'svc-page')
   write(File.join(ROOT, 'services', s[:slug], 'index.html'), html, fonts, styler)
 end
@@ -506,11 +515,11 @@ end
 news_src = JSON.parse(File.read(File.join(ROOT, 'content', 'news-source.json'), encoding: 'UTF-8'))
 write(File.join(ROOT, 'news', 'index.html'),
       layout(up: '../', title: 'News & events', desc: 'Keynotes, conferences, industry work and the people behind Edlow International.',
-             image: "#{IMG}/images/patram%20photo.jpg", active: 'news', body: news_index('../')), fonts, styler)
+             image: "#{IMG}/patram-2025.jpg", active: 'news', body: news_index('../')), fonts, styler)
 NEWS.each do |n|
   src = news_src[n[:src]] or abort "no source for #{n[:src]}"
   up = '../../'
-  html = layout(up: up, title: n[:title], desc: n[:summary], image: n[:video] ? yt_thumb(n[:video]) : (n[:image] || "#{IMG}/slides/slide_1.jpg"),
+  html = layout(up: up, title: n[:title], desc: n[:summary], image: n[:video] ? yt_thumb(n[:video]) : (n[:image] || "#{IMG}/ship-at-sea.jpg"),
                 active: 'news', body: news_article(n, src, up), body_class: 'art-page')
   write(File.join(ROOT, 'news', n[:slug], 'index.html'), html, fonts, styler)
 end
@@ -518,4 +527,4 @@ end
 hist = JSON.parse(File.read(File.join(ROOT, 'content', 'history-source.json'), encoding: 'UTF-8'))['company-history']
 write(File.join(ROOT, 'history', 'index.html'),
       layout(up: '../', title: 'Our story', desc: 'How Samuel Edlow went from a Fort Wayne scrapyard to founding Edlow International, in his own words.',
-             image: "#{IMG}/slides/slide_7.jpg", active: 'about', body: history_body(hist, '../'), body_class: 'story-page'), fonts, styler)
+             image: "#{IMG}/harbor-sunset.jpg", active: 'about', body: history_body(hist, '../'), body_class: 'story-page'), fonts, styler)

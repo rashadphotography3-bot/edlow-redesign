@@ -22,13 +22,15 @@ Add the direct-link ending to the site address to open a specific style, for exa
 | `services/<name>/index.html` | Seven service pages (front end, back end, licensing, equipment, isotopes, spent fuel returns, transport from Russia) |
 | `assets/site.css` | The shared design: colours for all three styles, fonts, layout |
 | `assets/site.js` | Shared behaviour: menu, animations, style switcher, globe, video, contact form |
-| `tools/build-services.rb` | Builds the service pages. Edit the text in this file, then run `ruby tools/build-services.rb` |
+| `tools/build.rb` | Builds the service, news and Our story pages. Service text is in `tools/data/services.rb`; news and history text is in `content/`. After editing, run `ruby tools/build.rb` |
+| `assets/img`, `assets/video`, `assets/fonts` | Photos, Jack’s video, and the self-hosted fonts (SIL Open Font License, see `OFL-*.txt`) |
 
-Typography: headlines in Fraunces (Midnight and Daylight) or Geist (Edlow Blue), body text in Geist, labels and numbers in Geist Mono. All are free Google Fonts.
+Typography: headlines in Fraunces (Midnight and Daylight) or Geist (Edlow Blue), body text in Geist, labels and numbers in Geist Mono. All are free fonts, hosted on the site itself (no requests to Google).
 
 ## Before this goes live as the real site
 
-- Photos and video are loaded from edlow.com and are low resolution. Swap in the originals and host them with the site.
+- Photos and video are now stored in `assets/img` and `assets/video` (copied from edlow.com), but they are low resolution. Replace them with the originals, keeping the same file names.
+- When the site moves to its real address, update `SITE` in `tools/build.rb` and the share-image address in `index.html`, then rebuild.
 - The logo mark is a redraw. Replace it with the official logo file.
 - The contact form shows a thank-you message but does not send anything yet.
 - Remove the `noindex` tag and the style switcher.
