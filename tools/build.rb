@@ -14,6 +14,7 @@ ROOT = File.expand_path('..', __dir__)
 IMG = '@@IMG@@' # placeholder for assets/img, resolved for each page by write()
 # The site's public address. Update this when the site moves to edlow.com.
 SITE = 'https://rashadphotography3-bot.github.io/edlow-redesign/'
+YT_THUMBS = { '1pXMDlvF22c' => 'nuclear-cast-interview.jpg' }
 require_relative 'data/services'
 
 LOGO = '<svg viewBox="0 0 38 36" fill="currentColor" aria-hidden="true"><path d="M0 2.5h27V0l11 6-11 6V9.5H0z"/><path d="M0 14.5h27V12l11 6-11 6v-2.5H0z"/><path d="M0 26.5h27V24l11 6-11 6v-2.5H0z"/></svg>'
@@ -112,7 +113,8 @@ def crop(p)
 end
 
 def yt_thumb(id)
-  "https://i.ytimg.com/vi/#{id}/maxresdefault.jpg"
+  # Preview images are stored locally, named in YT_THUMBS (YouTube id => file in assets/img)
+  "#{IMG}/#{YT_THUMBS.fetch(id)}"
 end
 
 # One layout for every generated page.
