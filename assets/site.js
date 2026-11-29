@@ -20,6 +20,13 @@ navLinks.forEach(a=>{const h=a.getAttribute('href');if(!h.startsWith('#'))return
 const tocLinks=[...document.querySelectorAll(".toc a")];
 if(tocLinks.length){const tocObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tocLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});tocLinks.forEach(a=>{const t=document.querySelector(a.getAttribute("href"));t&&tocObs.observe(t)})}
 
+/* YouTube: load the player only when someone presses play (faster, and no YouTube cookies before that) */
+document.querySelectorAll("[data-yt]").forEach(el=>{el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label","Play video");const go=()=>{if(el.querySelector("iframe"))return;const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+el.dataset.yt+"?autoplay=1&rel=0";f.title="Jack Edlow on the Nuclear Cast";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;el.append(f)};el.addEventListener("click",go);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+
+/* Reading progress bar on long pages */
+const prog=document.querySelector(".read-progress i");
+if(prog){const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")"};addEventListener("scroll",upd,{passive:true});upd()}
+
 /* Reveal + counters + timeline */
 const count=el=>{const to=+el.dataset.count;if(reduce){el.textContent=to;return}const t0=performance.now(),dur=1600;const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);io.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
