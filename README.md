@@ -16,7 +16,15 @@ Add the direct-link ending to the site address to open a specific style, for exa
 
 ## What's in it
 
-Everything is in one file, `index.html`: the styles at the top, the page content in the middle, and the animations at the bottom.
+| File | What it is |
+| --- | --- |
+| `index.html` | The homepage |
+| `services/<name>/index.html` | Six service pages (front end, back end, licensing, equipment, isotopes, spent fuel returns) |
+| `assets/site.css` | The shared design: colours for all three styles, fonts, layout |
+| `assets/site.js` | Shared behaviour: menu, animations, style switcher, globe, video, contact form |
+| `tools/build-services.rb` | Builds the six service pages. Edit the text in this file, then run `ruby tools/build-services.rb` |
+
+Typography: headlines in Fraunces (Midnight and Daylight) or Geist (Edlow Blue), body text in Geist, labels and numbers in Geist Mono. All are free Google Fonts.
 
 ## Before this goes live as the real site
 
@@ -24,4 +32,5 @@ Everything is in one file, `index.html`: the styles at the top, the page content
 - The logo mark is a redraw. Replace it with the official logo file.
 - The contact form shows a thank-you message but does not send anything yet.
 - Remove the `noindex` tag and the style switcher.
-- The six service pages and a podcast section are still to come.
+- A podcast section is still to come.
+- edlow.com also has a "Transport Services from Russia" page that is not included here; decide whether it belongs on the new site.
