@@ -51,7 +51,7 @@ vid.addEventListener('ended',()=>{film.classList.remove('playing');vid.controls=
 
 /* Contact form: a link like ?service=back-end#contact preselects that service */
 const svSel=document.getElementById('sv');
-if(svSel){const svMap={'front-end':1,'back-end':2,'licensing':3,'equipment':4,'isotopes':5,'spent-fuel':2};const want=new URLSearchParams(location.search).get('service');if(want in svMap)svSel.selectedIndex=svMap[want]}
+if(svSel){const svMap={'front-end':1,'back-end':2,'licensing':3,'equipment':4,'isotopes':5,'spent-fuel':2,'russia':6};const want=new URLSearchParams(location.search).get('service');if(want in svMap)svSel.selectedIndex=svMap[want]}
 
 /* Card spotlight */
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));

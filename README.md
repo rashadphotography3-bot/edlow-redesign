@@ -19,10 +19,10 @@ Add the direct-link ending to the site address to open a specific style, for exa
 | File | What it is |
 | --- | --- |
 | `index.html` | The homepage |
-| `services/<name>/index.html` | Six service pages (front end, back end, licensing, equipment, isotopes, spent fuel returns) |
+| `services/<name>/index.html` | Seven service pages (front end, back end, licensing, equipment, isotopes, spent fuel returns, transport from Russia) |
 | `assets/site.css` | The shared design: colours for all three styles, fonts, layout |
 | `assets/site.js` | Shared behaviour: menu, animations, style switcher, globe, video, contact form |
-| `tools/build-services.rb` | Builds the six service pages. Edit the text in this file, then run `ruby tools/build-services.rb` |
+| `tools/build-services.rb` | Builds the service pages. Edit the text in this file, then run `ruby tools/build-services.rb` |
 
 Typography: headlines in Fraunces (Midnight and Daylight) or Geist (Edlow Blue), body text in Geist, labels and numbers in Geist Mono. All are free Google Fonts.
 
@@ -33,4 +33,4 @@ Typography: headlines in Fraunces (Midnight and Daylight) or Geist (Edlow Blue),
 - The contact form shows a thank-you message but does not send anything yet.
 - Remove the `noindex` tag and the style switcher.
 - A podcast section is still to come.
-- edlow.com also has a "Transport Services from Russia" page that is not included here; decide whether it belongs on the new site.
+- The "Transport services from Russia" page repeats edlow.com, which looks several years old (for example, it describes shipments under the U.S.–Russia HEU Agreement, which ended in 2013, and Edlow East-West in Saint Petersburg). Have Edlow confirm what is still current, and whether the page should stay, before launch.

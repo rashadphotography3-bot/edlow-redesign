@@ -13,7 +13,8 @@ ICONS = {
   'licensing'  => '<path d="M12 2.5l8 3v6.5c0 5-3.5 8.3-8 9.5-4.5-1.2-8-4.5-8-9.5V5.5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
   'equipment'  => '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
   'isotopes'   => '<circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-60 12 12)"/>',
-  'spent-fuel' => '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3.2 3 3.2 16 0 19M12 2.5c-3.2 3-3.2 16 0 19"/>'
+  'spent-fuel' => '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3.2 3 3.2 16 0 19M12 2.5c-3.2 3-3.2 16 0 19"/>',
+  'russia'     => '<circle cx="6" cy="6.5" r="3"/><path d="M6 9.5v3.5a4 4 0 004 4h9"/><path d="M15.5 13.5L19 17l-3.5 3.5"/>'
 }
 
 SERVICES = [
@@ -141,6 +142,28 @@ SERVICES = [
     ],
     proof: ['A first', 'The first shipment of spent fuel to the United States, in 1963, under the Atoms for Peace program.', nil],
     cta: 'Returning <em class="s">research reactor fuel?</em>'
+  },
+  {
+    # NOTE: edlow.com's version of this page appears to be several years old (for example, the
+    # U.S.–Russia HEU Agreement concluded in 2013). Have Edlow confirm it before launch.
+    key: 'russia', slug: 'transport-services-russia', num: '07', name: 'Transport services from Russia',
+    title: 'Transport services <em class="s">from Russia.</em>',
+    eyebrow: 'Commercial and government transactions',
+    lede: 'For more than 20 years we have provided nuclear transportation services from Russia, working with long-term Russian partners and through our Saint Petersburg subsidiary, Edlow East-West.',
+    card: 'Authorizations, compliance and shipment monitoring for nuclear material moving to and from Russia.',
+    photo: { src: "#{IMG}/slides/slide_4_0.jpg", nw: 562, x: 180, y: 50, w: 300, h: 160, alt: 'Container cranes at a port at night', cap: 'Port operations' },
+    facts: [['20+ years', 'providing nuclear transportation services from Russia'], ['St. Petersburg', 'home of our subsidiary, Edlow East-West'], ['HEU', 'blended-down high enriched uranium shipped under the U.S.–Russia HEU Agreement']],
+    exp_h: 'Direct links to Russia.',
+    exp_big: 'We work with long-term Russian partners who handle transport inside Russia on behalf of Russian nuclear material suppliers.',
+    exp_p: 'Our subsidiary, Edlow East-West, works with Russian material suppliers, regulators and transport organizations so that customer requirements are met and imports and exports move on time. These direct links make us uniquely qualified to manage shipments of radioactive material for both the nuclear fuel cycle and the research community.',
+    do_h: 'Commercial and government shipments.',
+    do: ['Obtaining import and export authorizations, and helping with documentation for shipments to and from Russia', 'Ensuring proper package supply and full regulatory compliance for every shipment', 'Monitoring inland Russian shipments so they reach Russian ports on time', 'Managing shipments of blended-down high enriched uranium (HEU) from Russia under the United States–Russia HEU Agreement', 'Independent witnessing at Russian enrichment facilities for the weighing and filling of product and sample cylinders'],
+    issues: [
+      ['A presence in Saint Petersburg', 'Edlow East-West, our subsidiary in Saint Petersburg, deals directly with Russian material suppliers, regulators and transport organizations, so customer requirements are met and imports and exports are expedited.'],
+      ['Creating opportunities for exchange', 'We have raised awareness of regulatory standards for nuclear material among organizations doing business in Russia. By co-sponsoring seminars with organizations from the U.S., Russia and Europe, we have created opportunities to discuss regulatory, safeguards and security issues together. We also encourage direct communication between production sites, transporters and government representatives to improve equipment and technology, and to coordinate responses to safety issues.']
+    ],
+    proof: ['A first', 'The first export license and shipment of U.S. natural uranium to Russia for enrichment.', nil],
+    cta: 'Shipping <em class="s">from Russia?</em>'
   }
 ]
 

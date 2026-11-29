@@ -540,11 +540,10 @@ footer a:hover{color:var(--on-ink)}
 .cta-person a:hover{color:var(--on-ink)}
 .cta-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 .more{background:var(--bg)}
-.more .svc{grid-template-columns:repeat(5,1fr)}
+.more .svc{grid-template-columns:repeat(3,1fr)}
 .more .card{min-height:250px;padding:28px 24px 24px}
 .more .card h3{font-size:19px}
 .more .card .ico{margin:16px 0 20px}
-@media (max-width:1180px){.more .svc{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:1080px){
   .svc-hero-grid,.cta-grid{grid-template-columns:1fr;gap:56px}
   .svc-layout{grid-template-columns:1fr;gap:0}
@@ -637,3 +636,9 @@ footer{font-size:15.5px}
 @media (max-width:760px){.styler{left:50%;right:auto;transform:translateX(-50%)}.styler.hide{transform:translate(-50%,160%)}}
 .logo b{font-family:var(--sans);font-weight:600;letter-spacing:-.015em}
 :is(.avatar,.region .tag){font-family:var(--sans);font-weight:600;letter-spacing:-.01em}
+.svc .card.wide{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px;min-height:0;padding:30px 32px}
+.svc .card.wide .ico{margin:0}
+.svc .card.wide .n{position:absolute;top:18px;right:22px}
+.svc .card.wide .go{margin:0;gap:14px}
+.svc .card.wide p{margin-top:6px;max-width:72ch}
+@media (max-width:760px){.svc .card.wide{grid-template-columns:1fr;gap:18px}.svc .card.wide .n{position:static}}
