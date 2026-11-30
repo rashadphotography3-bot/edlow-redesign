@@ -144,7 +144,7 @@ end
 
 def c3_versions(v, up)
   root = up + '../'
-  links = [['C3', 'c3/', 'c3'], ['C2 menu', 'c2-logo-menu/', nil], ['C2 rail', 'c2-services-rail/', nil], ['C', 'concept-edlow/', nil], ['B', 'concept-defense/', nil], ['A', '', nil]]
+  links = [['C3', 'c3/', 'c3'], ['C3 v1', 'c3-v1/', nil], ['C2 menu', 'c2-logo-menu/', nil], ['C2 rail', 'c2-services-rail/', nil], ['C', 'concept-edlow/', nil], ['B', 'concept-defense/', nil], ['A', '', nil]]
   inner = links.map { |t, href, k| %Q{<a href="#{root}#{href}"#{k == v[:key] ? ' aria-current="page"' : ''}>#{t}</a>} }.join
   %Q{<nav class="versions" aria-label="Saved design versions"><b>Versions</b>#{inner}</nav>}
 end
@@ -222,24 +222,61 @@ def c3_route(stops)
   %Q{<nav class="route" aria-label="On this page">#{links}</nav>}
 end
 
-def c3_hero(up, crumbs, kicker, title, lede, extra = '', cls = '')
+# Inner-page header: breadcrumb, headline and lede on the left; an "at a glance" ledger on the right
+def c3_hero(up, crumbs, kicker, title, lede, extra: '', aside: nil, cls: '')
   trail = crumbs.map { |t, href| href ? %Q{<a href="#{up}#{href}">#{t}</a><span>/</span>} : %Q{<span aria-current="page">#{t}</span>} }.join
+  side = aside ? %Q{<aside class="ledger rv" style="--d:.16s" aria-label="At a glance">#{aside}</aside>} : ''
   <<~HTML
   <section class="p-hero deep #{cls}">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb">#{trail}</nav>
-      <span class="k acc">#{c3_mk}#{kicker}</span>
-      <h1 class="display rv" style="margin-top:22px">#{title}</h1>
-      #{lede ? %Q{<p class="lede rv" style="--d:.08s">#{lede}</p>} : ''}
+      <div class="p-hero-grid#{aside ? '' : ' solo'}">
+        <div>
+          <span class="k acc">#{c3_mk}#{kicker}</span>
+          <h1 class="display rv" style="margin-top:22px">#{title}</h1>
+          #{lede ? %Q{<p class="lede rv" style="--d:.08s">#{lede}</p>} : ''}
+        </div>
+        #{side}
+      </div>
       #{extra}
     </div>
   </section>
   HTML
 end
 
-def c3_subnav(up, current)
-  items = [['Overview', 'about/'], ['Our story', 'about/history/'], ['Team', 'about/team/'], ['Locations', 'about/locations/'], ['Related links', 'about/related-links/']]
-  %Q{<nav class="subnav" aria-label="About">#{items.map { |t, hrf| %Q{<a href="#{up}#{hrf}"#{hrf == current ? ' aria-current="page"' : ''}>#{t}</a>} }.join}</nav>}
+# Rows for the ledger: [label, value, note]. Short values (numbers) are set large.
+def c3_ledger(rows)
+  rows.map do |label, value, note|
+    big = value.to_s.gsub(/<[^>]+>/, '').size <= 6
+    %Q{<div class="lg-row#{big ? ' n' : ''}"><span class="k">#{label}</span><span class="lg-v">#{value}</span>#{note ? %Q{<small>#{note}</small>} : ''}</div>}
+  end.join
+end
+
+# Sticky bar under the page header for moving between a section's pages (or a page's parts)
+def c3_subbar(up, label, items, current = nil)
+  links = items.map do |t, hrf, no|
+    href = hrf.start_with?('#') ? hrf : up + hrf
+    %Q{<a href="#{href}"#{hrf == current ? ' aria-current="page"' : ''}>#{no ? "<i>#{no}</i>" : ''}<span>#{t}</span></a>}
+  end.join
+  %Q{<nav class="subbar" aria-label="#{label}"><div class="wrap sb-in"><span class="k sb-lab">#{label}</span><div class="sb-links">#{links}</div></div></nav>}
+end
+
+C3_ABOUT_PAGES = [['Overview', 'about/'], ['Our story', 'about/history/'], ['Team', 'about/team/'], ['Locations', 'about/locations/'], ['Related links', 'about/related-links/']]
+
+def c3_about_bar(up, current)
+  c3_subbar(up, 'About', C3_ABOUT_PAGES, current)
+end
+
+def c3_short(s)
+  s[:name].sub(' transportation', '').sub('Research &amp; industrial isotopes', 'Isotopes').sub('Foreign spent fuel returns', 'Spent fuel returns').sub('Transport services from Russia', 'From Russia').sub('Specialized equipment', 'Equipment').sub('Licensing &amp; regulatory', 'Licensing').sub('Front-end', 'Front end').sub('Back-end', 'Back end')
+end
+
+def c3_services_bar(up, current)
+  c3_subbar(up, 'Services', [['Overview', 'services/']] + SERVICES.map { |s| [c3_short(s), "services/#{s[:slug]}/", s[:num]] }, current)
+end
+
+def c3_initials(n)
+  n.split.map { |w| w[0] }.join
 end
 
 def c3_index(up, list = SERVICES)
@@ -377,10 +414,21 @@ def c3_home(up)
 end
 
 # ---------------------------------------------------------------- about pages
+def c3_still(up)
+  <<~HTML
+  <button class="still rv" type="button" data-film aria-label="Play the film: Jack Edlow, President">
+    <video data-loop="143.5,150" muted playsinline preload="metadata" poster="#{IMG}/jack-edlow-film-2.jpg" src="#{up}../assets/video/jack-edlow.mp4" aria-hidden="true"></video>
+    <span class="reel-cap"><span><b>Jack Edlow</b><span>President · 2:43</span></span><span class="playglyph">#{c3_play_svg}</span></span>
+  </button>
+  HTML
+end
+
 def c3_about(up)
   roles = EXPERIENCE[:jack_roles].map { |r| "<li>#{r}.</li>" }.join
+  aside = c3_ledger([['Established', '1957'], ['Clients', '100+'], ['Countries', '50'], ['Continents', '6']])
   <<~HTML
-  #{c3_hero(up, [['Edlow', ''], ['About', nil]], 'About Edlow', 'Unparalleled <span class="soft">since 1957.</span>', ABOUT[:intro], c3_subnav(up, 'about/'))}
+  #{c3_hero(up, [['Edlow', ''], ['About', nil]], 'About Edlow', 'Unparalleled <span class="soft">since 1957.</span>', ABOUT[:intro], aside: aside)}
+  #{c3_about_bar(up, 'about/')}
   <section class="sec paper">
     <div class="wrap split">
       <div><span class="k acc">#{c3_mk}Who we are</span></div>
@@ -389,16 +437,24 @@ def c3_about(up)
   </section>
   <section class="sec navy">
     <div class="wrap split">
-      <button class="still rv" type="button" data-film aria-label="Play the film: Jack Edlow, President">
-        <video data-loop="143.5,150" muted playsinline preload="metadata" poster="#{IMG}/jack-edlow-film-2.jpg" src="#{up}../assets/video/jack-edlow.mp4" aria-hidden="true"></video>
-        <span class="reel-cap"><span><b>Jack Edlow</b><span>President · 2:43</span></span><span class="playglyph">#{c3_play_svg}</span></span>
-      </button>
-      <div><span class="k acc">#{c3_mk}Leadership</span><h2 class="title rv" style="margin:22px 0 26px">Jack Edlow, President.</h2><p class="lede rv">#{ABOUT[:leadership]}</p><ul class="roles rv" style="margin-top:40px">#{roles}</ul></div>
+      #{c3_still(up)}
+      <div><span class="k acc">#{c3_mk}Leadership</span><h2 class="title rv" style="margin:22px 0 26px">Jack Edlow, <span class="soft">President.</span></h2><p class="lede rv">#{ABOUT[:leadership]}</p><ul class="roles rv" style="margin-top:40px">#{roles}</ul></div>
     </div>
   </section>
   <section class="sec paper">
     <div class="wrap">
-      <div class="sec-top"><span class="k acc">#{c3_mk}Core services</span><div><h2 class="title rv">Seven specializations.</h2></div></div>
+      <div class="sec-top"><span class="k acc">#{c3_mk}More about Edlow</span><div><h2 class="title rv">Our story, our people <span class="soft">and where to find us.</span></h2></div></div>
+      <ul class="index next-list">
+        <li class="rv"><a href="#{up}about/history/" data-peek="#{IMG}/harbor-sunset.jpg"><span class="no">01</span><h3>Our story</h3><p>How Samuel Edlow went from a Fort Wayne scrapyard to founding Edlow International, in his own words.</p><span class="arrow" aria-hidden="true"></span></a></li>
+        <li class="rv"><a href="#{up}about/team/" data-peek="#{IMG}/marilena-40-years.jpg"><span class="no">02</span><h3>Team</h3><p>The Washington, D.C. team and our representatives in Europe, India and South America.</p><span class="arrow" aria-hidden="true"></span></a></li>
+        <li class="rv"><a href="#{up}about/locations/" data-peek="#{IMG}/port-cranes-banner.jpg"><span class="no">03</span><h3>Locations</h3><p>#{LOCATION[:address][0]}, in the heart of Washington, D.C.</p><span class="arrow" aria-hidden="true"></span></a></li>
+        <li class="rv"><a href="#{up}about/related-links/"><span class="no">04</span><h3>Related links</h3><p>The industry bodies, U.S. agencies and international organizations we work alongside.</p><span class="arrow" aria-hidden="true"></span></a></li>
+      </ul>
+    </div>
+  </section>
+  <section class="sec navy">
+    <div class="wrap">
+      <div class="sec-top"><span class="k acc">#{c3_mk}Core services</span><div><h2 class="title rv">Seven <span class="soft">specializations.</span></h2></div></div>
       <ul class="index">#{c3_index(up)}</ul>
     </div>
   </section>
@@ -406,24 +462,37 @@ def c3_about(up)
   HTML
 end
 
+def c3_person(n, t, e, region = nil)
+  face = if (p = PORTRAITS[n])
+    %Q{<div class="face"><div class="crop" style="--nw:339;--x:#{p[1]};--y:#{p[2]};--w:150;--h:150"><img src="#{IMG}/#{p[0]}" alt="" loading="lazy"></div></div>}
+  else
+    %Q{<div class="face" aria-hidden="true">#{c3_initials(n)}</div>}
+  end
+  extra = if e
+    %Q{<a href="mailto:#{e}">#{e}</a>}
+  elsif region
+    %Q{<span class="k">#{region}</span>}
+  else
+    ''
+  end
+  %Q{<li class="person rv">#{face}<div class="p-txt"><b>#{n}</b><span>#{h(t)}</span>#{extra}</div></li>}
+end
+
 def c3_team(up)
-  people = TEAM.map do |n, t, e|
-    face = if (p = PORTRAITS[n])
-      %Q{<div class="face"><div class="crop" style="--nw:339;--x:#{p[1]};--y:#{p[2]};--w:150;--h:150"><img src="#{IMG}/#{p[0]}" alt="" loading="lazy"></div></div>}
-    else
-      %Q{<div class="face" aria-hidden="true">#{n.split.map { |w| w[0] }.join}</div>}
-    end
-    %Q{<li class="person rv">#{face}<b>#{n}</b><span>#{h(t)}</span>#{e ? %Q{<a href="mailto:#{e}">#{e}</a>} : '<span></span>'}</li>}
-  end.join
-  reps = REPRESENTATIVES.map { |n, t, r| %Q{<li class="person rv"><div class="face" aria-hidden="true">#{n.split.map { |w| w[0] }.join}</div><b>#{n}</b><span>#{h(t)}</span><span class="k">#{r}</span></li>} }.join
+  people = TEAM.map { |n, t, e| c3_person(n, t, e) }.join
+  reps = REPRESENTATIVES.map { |n, t, r| c3_person(n, t, nil, r) }.join
+  regions = REPRESENTATIVES.map { |r| r[2] }.uniq
+  aside = c3_ledger([['Washington, D.C.', format('%02d', TEAM.size), 'People at headquarters'], ['Representatives', format('%02d', REPRESENTATIVES.size), regions.join(' · ')]])
   <<~HTML
-  #{c3_hero(up, [['Edlow', ''], ['About', 'about/'], ['Team', nil]], 'Edlow team', 'Meet <span class="soft">our team.</span>', LOCATION[:welcome], c3_subnav(up, 'about/team/'))}
+  #{c3_hero(up, [['Edlow', ''], ['About', 'about/'], ['Team', nil]], 'Edlow team', 'Meet <span class="soft">our team.</span>', LOCATION[:welcome], aside: aside)}
+  #{c3_about_bar(up, 'about/team/')}
   <section class="sec paper">
     <div class="wrap">
       <div class="sec-top"><span class="k acc">#{c3_mk}Washington, D.C.</span><div><h2 class="title s rv">The Washington team.</h2></div></div>
-      <ul class="people">#{people}</ul>
-      <div class="sec-top" style="margin:110px 0 50px"><span class="k acc">#{c3_mk}International</span><div><h2 class="title s rv">Representatives abroad.</h2></div></div>
-      <ul class="people">#{reps}</ul>
+      <ul class="people dir">#{people}</ul>
+      <div class="sec-top" style="margin:110px 0 50px"><span class="k acc">#{c3_mk}International</span><div><h2 class="title s rv">Representatives <span class="soft">abroad.</span></h2></div></div>
+      <ul class="people dir">#{reps}</ul>
+      <div class="gos rv" style="margin-top:56px">#{c3_go(up + 'contact/', 'Contact the Washington office')}#{c3_go(up + 'about/locations/', 'Locations', 'acc')}</div>
     </div>
   </section>
   #{c3_close(up)}
@@ -432,27 +501,25 @@ end
 
 def c3_locations(up)
   reps = REPRESENTATIVES.group_by { |_, _, r| r }.map { |r, ps| %Q{<li>#{r}: #{ps.map { |n, t, _| "#{n}, #{t.downcase}" }.join('; ')}</li>} }.join
+  aside = c3_ledger([['Local time', c3_clock.sub('<span class="k">Washington, D.C.</span>', '')], ['Office', %Q{<a href="#{C3_TEL}">#{LOCATION[:phone]}</a>}], ['Fax', LOCATION[:fax]], ['Metro', 'Farragut North', 'Red Line']])
   <<~HTML
-  #{c3_hero(up, [['Edlow', ''], ['About', 'about/'], ['Locations', nil]], 'Locations', 'In the heart of <span class="soft">Washington, D.C.</span>', LOCATION[:intro], c3_subnav(up, 'about/locations/'))}
+  #{c3_hero(up, [['Edlow', ''], ['About', 'about/'], ['Locations', nil]], 'Locations', 'In the heart of <span class="soft">Washington, D.C.</span>', LOCATION[:intro], aside: aside)}
+  #{c3_about_bar(up, 'about/locations/')}
   <section class="sec paper">
     <div class="wrap split">
       <div>
         <span class="k acc">#{c3_mk}Headquarters</span>
-        <ul class="plain rv" style="margin-top:30px">
-          <li>#{LOCATION[:address].join(', ')}</li>
-          <li>Office #{LOCATION[:phone]}</li>
-          <li>Fax #{LOCATION[:fax]}</li>
-          <li>#{LOCATION[:metro]}</li>
-        </ul>
-        <div class="gos rv" style="margin-top:30px">#{c3_go('https://www.google.com/maps/search/?api=1&query=1828+L+Street+NW+Washington+DC+20036', 'Get directions')}</div>
+        <p class="addr-big rv">#{LOCATION[:address].join('<br>')}</p>
+        <p class="body rv" style="margin-top:18px"><span style="color:var(--mute)">#{LOCATION[:metro]}</span></p>
+        <div class="gos rv" style="margin-top:30px">#{c3_go(C3_MAPS, 'Get directions')}#{c3_go(up + 'contact/', 'Contact us', 'acc')}</div>
       </div>
-      <div class="body rv">#{LOCATION[:paras].map { |p| "<p>#{p}</p>" }.join}</div>
+      <div class="body rv">#{LOCATION[:paras].map { |p| "<p>#{p}</p>" }.join}<p>#{LOCATION[:welcome]}</p></div>
     </div>
   </section>
   <section class="sec navy">
     <div class="wrap split">
-      <div><span class="k acc">#{c3_mk}International</span><h2 class="title s rv" style="margin-top:22px">Affiliates and representatives.</h2></div>
-      <ul class="plain rv">#{reps}</ul>
+      <div><span class="k acc">#{c3_mk}International</span><h2 class="title s rv" style="margin-top:22px">Affiliates and <span class="soft">representatives.</span></h2></div>
+      <div><ul class="plain rv">#{reps}</ul><div class="gos rv" style="margin-top:30px">#{c3_go(up + 'about/team/', 'Meet the team')}</div></div>
     </div>
   </section>
   #{c3_close(up)}
@@ -462,10 +529,12 @@ end
 def c3_related(up)
   groups = RELATED.map do |g, intro, orgs|
     rows = orgs.map { |n, d, u| %Q{<li><a href="#{u}" target="_blank" rel="noopener"><b>#{n}</b><span>#{d}</span><i aria-hidden="true">↗</i></a></li>} }.join
-    %Q{<div class="split" style="margin-bottom:90px"><div><span class="k acc">#{c3_mk}#{g}</span><p class="body" style="margin-top:20px"><span style="color:var(--mute)">#{intro}</span></p></div><ul class="orgs rv">#{rows}</ul></div>}
+    %Q{<div class="split rel-group"><div><span class="k acc">#{c3_mk}#{g}</span><p class="body" style="margin-top:20px"><span style="color:var(--mute)">#{intro}</span></p></div><ul class="orgs rv">#{rows}</ul></div>}
   end.join
+  aside = c3_ledger(RELATED.map { |g, _, orgs| [g, format('%02d', orgs.size)] })
   <<~HTML
-  #{c3_hero(up, [['Edlow', ''], ['About', 'about/'], ['Related links', nil]], 'Related links', 'The organizations <span class="soft">we work alongside.</span>', 'Industry bodies, U.S. government agencies and international organizations that play a role in nuclear transport.', c3_subnav(up, 'about/related-links/'))}
+  #{c3_hero(up, [['Edlow', ''], ['About', 'about/'], ['Related links', nil]], 'Related links', 'The organizations <span class="soft">we work alongside.</span>', 'Industry bodies, U.S. government agencies and international organizations that play a role in nuclear transport.', aside: aside)}
+  #{c3_about_bar(up, 'about/related-links/')}
   <section class="sec paper"><div class="wrap">#{groups}</div></section>
   #{c3_close(up)}
   HTML
@@ -489,15 +558,16 @@ def c3_history(up, src)
     out << %Q{<blockquote class="pullq">#{h(PULLS[k])}</blockquote>} if k
   end
   out << '</section>'
-  toc = CHAPTERS.map { |id, t, _| %Q{<a href="##{id}">#{h(t)}</a>} }.join
+  toc = CHAPTERS.each_with_index.map { |(id, t, _), i| %Q{<a href="##{id}"><i>#{format('%02d', i + 1)}</i>#{h(t)}</a>} }.join
   miles = MILESTONES.map { |y, t| %Q{<div class="rv"><b>#{y}</b><p>#{h(t)}</p></div>} }.join
-  extra = %Q{#{c3_subnav(up, 'about/history/')}<div class="miles">#{miles}</div>}
+  words = excerpt.join(' ').split.size
   <<~HTML
   <div class="progress" aria-hidden="true"><i></i></div>
-  #{c3_hero(up, [['Edlow', ''], ['About', 'about/'], ['Our story', nil]], 'Company history', 'From junk batteries <span class="soft">to spent fuel casks.</span>', h(paras[0]), extra)}
+  #{c3_hero(up, [['Edlow', ''], ['About', 'about/'], ['Our story', nil]], 'Company history', 'From junk batteries <span class="soft">to spent fuel casks.</span>', h(paras[0]), extra: %Q{<div class="miles">#{miles}</div>})}
+  #{c3_about_bar(up, 'about/history/')}
   <section class="sec paper">
     <div class="wrap p-layout">
-      <aside class="toc" aria-label="Chapters"><span class="k">Chapters</span>#{toc}</aside>
+      <aside class="toc" aria-label="Chapters"><span class="k">Chapters</span>#{toc}<span class="k toc-time">#{(words / 230.0).ceil} minute read</span></aside>
       <div>
         <p class="statement rv" style="max-width:30ch;font-size:clamp(24px,2.4vw,36px)">Samuel Edlow, the company’s founder, told the story of its earliest years in his memoir, <em>Reflections of a Lucky Man.</em></p>
         <div class="rule" style="margin:56px 0 64px"></div>
@@ -512,37 +582,43 @@ end
 
 # ---------------------------------------------------------------- experience
 def c3_experience(up)
-  firsts = EXPERIENCE[:firsts].map { |f| %Q{<li class="rv">#{f}</li>} }.join
+  firsts = EXPERIENCE[:firsts].each_with_index.map do |f, i|
+    rest = f.sub(/\AThe first /, '')
+    %Q{<li class="rv" style="--d:#{format('%.2f', (i % 3) * 0.06)}s"><span class="pn">#{format('%02d', i + 1)}</span><span class="tf">The first</span><span class="tx">#{rest}</span></li>}
+  end.join
   approvals = EXPERIENCE[:approvals].map { |t, sub| %Q{<li>#{t}#{sub ? "<ul>#{sub.map { |x| "<li>#{x}</li>" }.join}</ul>" : ''}</li>} }.join
   roles = EXPERIENCE[:jack_roles].map { |r| "<li>#{r}.</li>" }.join
-  extra = %Q{<nav class="subnav" aria-label="On this page"><a href="#firsts">Notable firsts</a><a href="#approvals">U.S. government approvals</a><a href="#leaders">Leaders in the industry</a><a href="#sixty">60 years of experience</a></nav>}
+  aside = c3_ledger([['Notable firsts', format('%02d', EXPERIENCE[:firsts].size)], ['Government approvals', format('%02d', EXPERIENCE[:approvals].size)], ['Years of experience', '60+']])
+  bar = c3_subbar(up, 'On this page', [['Notable firsts', '#firsts'], ['U.S. government approvals', '#approvals'], ['Leaders in the industry', '#leaders'], ['60 years of experience', '#sixty']])
   <<~HTML
-  #{c3_hero(up, [['Edlow', ''], ['Experience &amp; Innovation', nil]], 'Experience &amp; Innovation', 'Experience <span class="soft">and innovation.</span>', EXPERIENCE[:intro], extra)}
+  #{c3_hero(up, [['Edlow', ''], ['Experience &amp; Innovation', nil]], 'Experience &amp; Innovation', 'Experience <span class="soft">and innovation.</span>', EXPERIENCE[:intro], aside: aside)}
+  #{bar}
   <section class="sec paper" id="firsts">
     <div class="wrap">
-      <div class="sec-top"><span class="k acc">#{c3_mk}Notable firsts</span><div><h2 class="title rv">Nine industry firsts.</h2><p class="lede rv">Some of the notable firsts in which Edlow International played a significant role.</p></div></div>
-      <ol class="mlist cols">#{firsts}</ol>
+      <div class="sec-top"><span class="k acc">#{c3_mk}Notable firsts</span><div><h2 class="title rv">Nine <span class="soft">industry firsts.</span></h2><p class="lede rv">Some of the notable firsts in which Edlow International played a significant role.</p></div></div>
+      <ol class="placards">#{firsts}</ol>
     </div>
   </section>
   <section class="sec navy" id="approvals">
     <div class="wrap split">
-      <div><span class="k acc">#{c3_mk}U.S. government approvals</span><h2 class="title s rv" style="margin-top:22px">Approvals that set precedents.</h2><p class="lede rv" style="margin-top:20px">Edlow International has also been involved in a number of significant U.S. government approvals.</p></div>
+      <div><span class="k acc">#{c3_mk}U.S. government approvals</span><h2 class="title s rv" style="margin-top:22px">Approvals that <span class="soft">set precedents.</span></h2><p class="lede rv" style="margin-top:20px">Edlow International has also been involved in a number of significant U.S. government approvals.</p></div>
       <ul class="plain rv">#{approvals}</ul>
     </div>
   </section>
   <section class="sec paper" id="leaders">
     <div class="wrap split">
-      <button class="still rv" type="button" data-film aria-label="Play the film: Jack Edlow, President">
-        <video data-loop="143.5,150" muted playsinline preload="metadata" poster="#{IMG}/jack-edlow-film-2.jpg" src="#{up}../assets/video/jack-edlow.mp4" aria-hidden="true"></video>
-        <span class="reel-cap"><span><b>Jack Edlow</b><span>President · 2:43</span></span><span class="playglyph">#{c3_play_svg}</span></span>
-      </button>
-      <div><span class="k acc">#{c3_mk}Leaders in the industry</span><h2 class="title s rv" style="margin:22px 0 22px">#{EXPERIENCE[:leaders]}</h2><ul class="roles rv" style="margin-top:36px">#{roles}</ul></div>
+      #{c3_still(up)}
+      <div><span class="k acc">#{c3_mk}Leaders in the industry</span><h2 class="title s rv" style="margin:22px 0 22px">#{EXPERIENCE[:leaders]}</h2><p class="lede rv">Jack Edlow, President:</p><ul class="roles rv" style="margin-top:28px">#{roles}</ul></div>
     </div>
   </section>
   <section class="sec deep" id="sixty">
-    <div class="wrap split">
-      <div><span class="k acc">#{c3_mk}60 years of experience</span></div>
-      <p class="pull rv">More than 60 years behind the Edlow International name.<small>#{EXPERIENCE[:sixty]}</small></p>
+    <div class="wrap sixty">
+      <p class="big-n rv" aria-hidden="true">60<span>+</span></p>
+      <div>
+        <span class="k acc">#{c3_mk}60 years of experience</span>
+        <p class="statement rv" style="margin-top:24px">More than 60 years behind <em>the Edlow International name.</em></p>
+        <div class="body rv" style="margin-top:28px"><p>#{EXPERIENCE[:sixty]}</p></div>
+      </div>
     </div>
   </section>
   #{c3_close(up)}
@@ -552,8 +628,10 @@ end
 # ---------------------------------------------------------------- services
 def c3_services_overview(up)
   t = SERVICES_OVERVIEW[:transport]; i = SERVICES_OVERVIEW[:information]
+  aside = c3_ledger([['Areas', '02', 'Transport and information'], ['Specializations', format('%02d', SERVICES.size)], ['Continents served', '6']])
   <<~HTML
-  #{c3_hero(up, [['Edlow', ''], ['Services', nil]], 'Services', 'Transport <span class="soft">and information.</span>', SERVICES_OVERVIEW[:intro])}
+  #{c3_hero(up, [['Edlow', ''], ['Services', nil]], 'Services', 'Transport <span class="soft">and information.</span>', SERVICES_OVERVIEW[:intro], aside: aside)}
+  #{c3_services_bar(up, 'services/')}
   <section class="sec paper">
     <div class="wrap">
       <div class="pillars">
@@ -564,7 +642,7 @@ def c3_services_overview(up)
   </section>
   <section class="sec navy">
     <div class="wrap">
-      <div class="sec-top"><span class="k acc">#{c3_mk}Specializations</span><div><h2 class="title rv">The full spectrum of the nuclear transport lifecycle.</h2></div></div>
+      <div class="sec-top"><span class="k acc">#{c3_mk}Specializations</span><div><h2 class="title rv">The full spectrum <span class="soft">of the nuclear transport lifecycle.</span></h2></div></div>
       <ul class="index">#{c3_index(up)}</ul>
     </div>
   </section>
@@ -582,7 +660,9 @@ def c3_service(up, s)
   facts = s[:facts].each_with_index.map { |(b, t), i| %Q{<div class="rv" style="--d:#{format('%.2f', i * 0.05)}s"><span class="k">0#{i + 1}</span><b>#{b}</b><p>#{t}</p></div>} }.join
   dos = s[:do].map { |d| %Q{<li class="rv">#{d}</li>} }.join
   issues = s[:issues].each_with_index.map { |(hh, p), i| %Q{<details#{i.zero? ? ' open' : ''}><summary><span class="no">#{format('%02d', i + 1)}</span><h3>#{hh}</h3><span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>#{p}</p></div></details>} }.join
-  others = SERVICES.reject { |o| o[:key] == s[:key] }
+  idx = SERVICES.index(s)
+  prv = SERVICES[idx - 1]
+  nxt = SERVICES[(idx + 1) % SERVICES.size]
   heading = s[:cta].sub('<em class="s">', '<span class="o">').sub('</em>', '</span>')
   <<~HTML
   <section class="p-hero deep">
@@ -600,6 +680,7 @@ def c3_service(up, s)
       <div class="facts">#{facts}</div>
     </div>
   </section>
+  #{c3_services_bar(up, "services/#{s[:slug]}/")}
   <section class="sec paper" id="experience">
     <div class="wrap split">
       <div><span class="k acc">#{c3_mk}Experience</span><h2 class="title s rv" style="margin-top:22px">#{s[:exp_h]}</h2></div>
@@ -614,33 +695,59 @@ def c3_service(up, s)
   </section>
   <section class="sec paper" id="specialized">
     <div class="wrap split">
-      <div><span class="k acc">#{c3_mk}Specialized issues</span><h2 class="title s rv" style="margin-top:22px">The details that matter.</h2></div>
+      <div><span class="k acc">#{c3_mk}Specialized issues</span><h2 class="title s rv" style="margin-top:22px">The details <span class="soft">that matter.</span></h2></div>
       <div class="acc-list rv">#{issues}</div>
     </div>
   </section>
-  <section class="sec deep">
+  <section class="sec navy proof-sec">
     <div class="wrap split">
       <div><span class="k acc">#{c3_mk}#{s[:proof][0]}</span></div>
       <p class="pull rv">#{s[:proof][1]}#{s[:proof][2] ? "<small>#{s[:proof][2]}</small>" : ''}</p>
     </div>
   </section>
   #{c3_close(up, heading, s[:key])}
-  <section class="sec navy">
-    <div class="wrap">
-      <div class="sec-top"><span class="k acc">#{c3_mk}More services</span><div><h2 class="title s rv">Across the fuel cycle.</h2></div></div>
-      <ul class="index">#{c3_index(up, others)}</ul>
+  <nav class="pager paper" aria-label="More services">
+    <div class="wrap pager-in">
+      <a class="pg prev" href="#{up}services/#{prv[:slug]}/"><span class="k">← Previous · #{prv[:num]}</span><b>#{prv[:name]}</b></a>
+      <a class="pg all" href="#{up}services/"><span class="k">All services</span><b>Overview</b></a>
+      <a class="pg next" href="#{up}services/#{nxt[:slug]}/"><span class="k">Next · #{nxt[:num]} →</span><b>#{nxt[:name]}</b></a>
     </div>
-  </section>
+  </nav>
   HTML
 end
 
 # ---------------------------------------------------------------- news
+def c3_meta(n)
+  [n[:kind], n[:date], n[:place]].compact.map { |x| h(x) }.join(' · ')
+end
+
 def c3_news_index(up)
+  lead, *rest = NEWS
+  featured = rest.select { |n| n[:image] || n[:video] }.first(1)
+  others = rest - featured
+  quote = lead[:card_quote] ? %Q{<blockquote>#{h(lead[:card_quote][0])}<cite>#{h(lead[:card_quote][1])}</cite></blockquote>} : ''
+  side = featured.map do |n|
+    img = n[:video] ? yt_thumb(n[:video]) : n[:image]
+    play = n[:video] ? %Q{<span class="playglyph">#{c3_play_svg}</span>} : ''
+    %Q{<a class="fs rv" href="#{up}news/#{n[:slug]}/"><span class="fs-img#{n[:image_contain] ? ' contain' : ''}"><img src="#{img}" alt="" loading="lazy">#{play}</span><span class="k">#{c3_meta(n)}</span><h3>#{h(n[:title])}</h3></a>}
+  end.join
+  aside = c3_ledger([['Stories', format('%02d', NEWS.size)], ['Latest', h(lead[:date] || lead[:kind]), h(lead[:place])]])
   <<~HTML
-  #{c3_hero(up, [['Edlow', ''], ['News &amp; Events', nil]], 'News &amp; Events', 'On the <span class="soft">global stage.</span>', 'Keynotes, conferences, industry work and the people behind Edlow International.')}
+  #{c3_hero(up, [['Edlow', ''], ['News &amp; Events', nil]], 'News &amp; Events', 'On the <span class="soft">global stage.</span>', 'Keynotes, conferences, industry work and the people behind Edlow International.', aside: aside)}
   <section class="sec paper">
     <div class="wrap">
-      <ul class="ed">#{c3_ed(up, NEWS)}</ul>
+      <div class="news-lead">
+        <a class="lead rv" href="#{up}news/#{lead[:slug]}/">
+          <span class="k acc">Latest · #{c3_meta(lead)}</span>
+          <h2>#{h(lead[:title])}</h2>
+          <p>#{h(lead[:summary])}</p>
+          #{quote}
+          <span class="go">Read the story <span class="ln"></span></span>
+        </a>
+        <div class="lead-side">#{side}</div>
+      </div>
+      <div class="sec-top" style="margin:clamp(90px,9vw,140px) 0 40px"><span class="k acc">#{c3_mk}More news</span><div><h2 class="title s rv">People and <span class="soft">industry work.</span></h2></div></div>
+      <ul class="ed">#{c3_ed(up, others)}</ul>
     </div>
   </section>
   #{c3_close(up)}
@@ -656,27 +763,33 @@ def c3_article(up, n, src)
     ''
   end
   source = n[:source] ? %Q{<p>Source: <a href="#{n[:source][1]}" target="_blank" rel="noopener">#{h(n[:source][0])} ↗</a></p>} : ''
-  meta = [n[:kind], n[:date], n[:place]].compact.map { |x| h(x) }.join(' · ')
+  body = news_blocks(n, src)
+  mins = [(body.gsub(/<[^>]+>/, ' ').split.size / 230.0).ceil, 1].max
+  rows = [['Type', h(n[:kind])]]
+  rows << ['Date', h(n[:date])] if n[:date]
+  rows << ['Place', h(n[:place])] if n[:place]
+  rows << ['Reading time', "#{mins} min"]
+  idx = NEWS.index(n)
+  nxt = NEWS[(idx + 1) % NEWS.size]
   <<~HTML
-  <section class="p-hero deep">
-    <div class="wrap narrow">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="#{up}">Edlow</a><span>/</span><a href="#{up}news/">News &amp; Events</a><span>/</span><span aria-current="page">#{h(n[:kind])}</span></nav>
-      <span class="k acc">#{c3_mk}#{meta}</span>
-      <h1 class="display rv" style="margin-top:22px;font-size:clamp(34px,4.4vw,66px);letter-spacing:-.045em;line-height:1.02">#{h(n[:title])}</h1>
-      <p class="lede rv" style="--d:.08s;margin-bottom:80px">#{h(n[:summary])}</p>
-    </div>
-  </section>
+  <div class="progress" aria-hidden="true"><i></i></div>
+  #{c3_hero(up, [['Edlow', ''], ['News &amp; Events', 'news/'], [h(n[:kind]), nil]], 'News &amp; Events · ' + h(n[:kind]), h(n[:title]), h(n[:summary]), aside: c3_ledger(rows), cls: 'article-hero')}
   <section class="sec paper" style="padding-top:80px">
     <div class="wrap narrow">
       #{fig}
-      <div class="prose rv">#{news_blocks(n, src)}#{source}</div>
+      <div class="prose rv">#{body}#{source}</div>
       <div class="gos" style="margin-top:40px">#{c3_go(up + 'news/', 'All news')}</div>
     </div>
   </section>
+  <nav class="pager paper next-story" aria-label="Next story">
+    <div class="wrap pager-in">
+      <a class="pg next wide" href="#{up}news/#{nxt[:slug]}/"><span class="k">Next story · #{c3_meta(nxt)} →</span><b>#{h(nxt[:title])}</b></a>
+    </div>
+  </nav>
   <section class="sec navy">
     <div class="wrap">
-      <div class="sec-top"><span class="k acc">#{c3_mk}More news</span><div><h2 class="title s rv">Keep reading.</h2></div></div>
-      <ul class="ed">#{c3_ed(up, (NEWS - [n]).first(3))}</ul>
+      <div class="sec-top"><span class="k acc">#{c3_mk}More news</span><div><h2 class="title s rv">Keep <span class="soft">reading.</span></h2></div></div>
+      <ul class="ed">#{c3_ed(up, (NEWS - [n, nxt]).first(3))}</ul>
     </div>
   </section>
   HTML
@@ -685,19 +798,16 @@ end
 # ---------------------------------------------------------------- contact
 def c3_contact(up)
   opts = SERVICES.map { |s| %Q{<option data-k="#{s[:key]}">#{s[:name]}</option>} }.join
+  aside = c3_ledger([['Telephone', %Q{<a href="#{C3_TEL}">#{C3_PHONE}</a>}], ['Fax', LOCATION[:fax]], ['Local time', c3_clock.sub('<span class="k">Washington, D.C.</span>', '')]])
   <<~HTML
-  #{c3_hero(up, [['Edlow', ''], ['Contact', nil]], 'Contact', 'Start a <span class="soft">shipment.</span>', 'Tell us what needs to move, and where. Our Washington, D.C. office will come back to you, usually within one business day.')}
+  #{c3_hero(up, [['Edlow', ''], ['Contact', nil]], 'Contact', 'Start a <span class="soft">shipment.</span>', 'Tell us what needs to move, and where. Our Washington, D.C. office will be in touch.', aside: aside)}
   <section class="sec paper">
     <div class="wrap split">
       <div>
         <span class="k acc">#{c3_mk}Washington, D.C. office</span>
-        <ul class="plain rv" style="margin-top:30px">
-          <li>#{LOCATION[:address].join(', ')}</li>
-          <li><a href="#{C3_TEL}">Office #{LOCATION[:phone]}</a></li>
-          <li>Fax #{LOCATION[:fax]}</li>
-          <li>#{LOCATION[:metro]}</li>
-        </ul>
-        <div class="gos rv" style="margin-top:30px">#{c3_go('https://www.google.com/maps/search/?api=1&query=1828+L+Street+NW+Washington+DC+20036', 'Get directions')}#{c3_go(up + 'about/team/', 'Our team', 'acc')}</div>
+        <p class="addr-big rv">#{LOCATION[:address].join('<br>')}</p>
+        <p class="body rv" style="margin-top:18px"><span style="color:var(--mute)">#{LOCATION[:metro]}</span></p>
+        <div class="gos rv" style="margin-top:30px">#{c3_go(C3_MAPS, 'Get directions')}#{c3_go(up + 'about/team/', 'Our team', 'acc')}</div>
       </div>
       <form class="form rv" id="form" novalidate>
         <div class="fld"><label for="fn">First name *</label><input id="fn" name="first" required autocomplete="given-name"></div>
@@ -740,7 +850,7 @@ def build_c3_site
     write(File.join(base, 'about', 'team', 'index.html'), c3_layout(v, up: '../../', title: t.call('Edlow team'), desc: LOCATION[:welcome], image: og, active: 'about', body: c3_team('../../')), nil, '')
     write(File.join(base, 'about', 'locations', 'index.html'), c3_layout(v, up: '../../', title: t.call('Locations'), desc: LOCATION[:intro], image: og, active: 'about', body: c3_locations('../../')), nil, '')
     write(File.join(base, 'about', 'related-links', 'index.html'), c3_layout(v, up: '../../', title: t.call('Related links'), desc: 'Industry bodies, U.S. government agencies and international organizations in nuclear transport.', image: og, active: 'about', body: c3_related('../../')), nil, '')
-    write(File.join(base, 'experience', 'index.html'), c3_layout(v, up: '../', title: t.call('Experience & Innovation'), desc: EXPERIENCE[:intro], image: og, active: 'experience', body: c3_experience('../'), film: true, route: [['firsts', 'Notable firsts'], ['approvals', 'Approvals'], ['leaders', 'Leaders'], ['sixty', '60 years'], ['contact', 'Contact']]), nil, '')
+    write(File.join(base, 'experience', 'index.html'), c3_layout(v, up: '../', title: t.call('Experience & Innovation'), desc: EXPERIENCE[:intro], image: og, active: 'experience', body: c3_experience('../'), film: true), nil, '')
     write(File.join(base, 'services', 'index.html'), c3_layout(v, up: '../', title: t.call('Services'), desc: SERVICES_OVERVIEW[:intro], image: og, active: 'services', body: c3_services_overview('../')), nil, '')
     SERVICES.each do |s|
       write(File.join(base, 'services', s[:slug], 'index.html'), c3_layout(v, up: '../../', title: t.call(strip_tags(s[:name])), desc: s[:lede], image: s[:photo] ? s[:photo][:src] : og, active: 'services', svc: s[:key], body: c3_service('../../', s), route: [['experience', 'Experience'], ['what-we-do', 'What we handle'], ['specialized', 'Specialized issues'], ['contact', 'Contact']]), nil, '')

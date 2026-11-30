@@ -156,4 +156,15 @@ const toc=$$('.toc a');
 if(toc.length){const to=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)toc.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-35% 0px -60% 0px'});toc.forEach(a=>{const t=$(a.getAttribute('href'));t&&to.observe(t)})}
 const prog=$('.progress i');
 if(prog){const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'};addEventListener('scroll',upd,{passive:true});upd()}
+/* Section bar: keep the current page in view on narrow screens; highlight the part being read */
+const sb=$('.sb-links');
+if(sb){
+  const centre=a=>{sb.scrollLeft=Math.max(0,a.offsetLeft-sb.clientWidth/2+a.offsetWidth/2)};
+  const cur=$('a[aria-current]',sb);if(cur)centre(cur);
+  const hl=$$('a[href^="#"]',sb);
+  if(hl.length){
+    const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){hl.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const a=hl.find(a=>a.classList.contains('on'));a&&centre(a)}}),{rootMargin:'-40% 0px -55% 0px'});
+    hl.forEach(a=>{const t=document.getElementById(a.getAttribute('href').slice(1));t&&so.observe(t)});
+  }
+}
 })();
