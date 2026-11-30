@@ -14,242 +14,7 @@
 <link rel="preload" href="../assets/fonts/geist-mono-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <script>document.documentElement.classList.add('js')</script>
-<style>
-:root{
-  --bg:#011d47; --bg2:#012c6f; --panel:#02306f; --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.22);
-  --text:#ffffff; --dim:#bccbe2; --faint:#8ba0c3; --acc:#62b4ee; --acc-rgb:98,180,238; --brand:#012c6f; --brand-blue:#1c79ba;
-  --sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,Menlo,monospace;
-  --max:1320px; --pad:clamp(20px,4vw,48px); --ease:cubic-bezier(.2,.7,.1,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
-body{font-family:var(--sans);font-size:18px;line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-img,video,canvas,svg{display:block}
-::selection{background:var(--acc);color:#000}
-:focus-visible{outline:1px solid var(--acc);outline-offset:4px}
-.skip{position:absolute;left:-999px;top:10px;z-index:300;background:var(--acc);color:#000;padding:10px 14px;font-family:var(--mono);font-size:13px}
-.skip:focus{left:10px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-.mono{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
-.dim{color:var(--dim)}
-.acc{color:var(--acc)}
-
-/* Grid guides across the page */
-.guides{position:fixed;inset:0;z-index:0;pointer-events:none;display:flex;justify-content:center}
-.guides div{width:100%;max-width:var(--max);margin:0 var(--pad);display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid rgba(255,255,255,.035)}
-.guides span{border-right:1px solid rgba(255,255,255,.035)}
-main,header,footer{position:relative;z-index:1}
-
-/* Reveal */
-.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-
-/* Header */
-header{position:fixed;inset:0 0 auto;z-index:100;height:64px;border-bottom:1px solid transparent;transition:background .4s,border-color .4s,backdrop-filter .4s}
-header.solid{background:rgba(1,29,71,.72);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-color:var(--line)}
-.nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand svg{width:26px;height:25px}
-.brand span{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.18em}
-.links{display:flex;gap:30px;list-style:none}
-.links a{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);transition:color .2s}
-.links a:hover,.links a.on{color:var(--text)}
-.links a.on::before{content:"/ ";color:var(--acc)}
-.nav-r{display:flex;align-items:center;gap:22px}
-.clock{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.06em;font-variant-numeric:tabular-nums}
-.btn{display:inline-flex;align-items:center;gap:12px;height:44px;padding:0 18px;border:1px solid var(--line2);font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
-.btn:hover{background:var(--text);color:var(--brand);border-color:var(--text)}
-.btn.solid{background:var(--text);color:var(--brand);border-color:var(--text)}
-.btn.solid:hover{background:var(--brand-blue);color:#fff;border-color:var(--brand-blue)}
-.btn .arr{transition:transform .3s var(--ease)}
-.btn:hover .arr{transform:translateX(4px)}
-.menu{display:none;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:10px 0}
-.sheet{position:fixed;inset:64px 0 0;z-index:99;background:rgba(1,29,71,.97);backdrop-filter:blur(10px);padding:24px var(--pad) 40px;display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.sheet[hidden]{display:none}
-.sheet a{display:flex;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);font-size:34px;font-weight:600;letter-spacing:-.04em}
-.sheet a .mono{color:var(--acc);font-size:11px}
-.sheet p{margin-top:auto;color:var(--faint)}
-
-/* Hero */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:150px 0 72px}
-.hero-media{position:absolute;inset:0;z-index:-1}
-.hero-media{overflow:hidden}
-.hero-media img{position:absolute;top:0;left:0;width:100%;height:126%;object-fit:cover;object-position:62% 0;filter:saturate(1.05) contrast(1.06) brightness(.72);transform:scale(1.06);animation:drift 30s ease-in-out infinite alternate}
-@keyframes drift{to{transform:scale(1.14) translateX(-1.5%)}}
-.hero-media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(1,29,71,.55) 0%,rgba(1,29,71,.1) 35%,rgba(1,29,71,.55) 70%,#011d47 100%),radial-gradient(120% 90% at 70% 40%,transparent 30%,rgba(1,29,71,.7) 100%)}
-.hero-media::after{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.7}
-.brackets i{position:absolute;width:18px;height:18px;border-color:rgba(255,255,255,.5);border-style:solid;border-width:0}
-.brackets i:nth-child(1){top:88px;left:var(--pad);border-top-width:1px;border-left-width:1px}
-.brackets i:nth-child(2){top:88px;right:var(--pad);border-top-width:1px;border-right-width:1px}
-.brackets i:nth-child(3){bottom:22px;left:var(--pad);border-bottom-width:1px;border-left-width:1px}
-.brackets i:nth-child(4){bottom:22px;right:var(--pad);border-bottom-width:1px;border-right-width:1px}
-.hero-top{position:absolute;top:100px;left:0;right:0}
-.hero-top .wrap{display:flex;justify-content:space-between;gap:20px}
-.hero h1{font-size:clamp(44px,6.4vw,112px);font-weight:600;letter-spacing:-.05em;line-height:.93;max-width:15ch}
-.hero h1 .l2{display:block;color:rgba(243,243,241,.42)}
-.hero-sub{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:40px}
-.hero-sub p{max-width:44ch;font-size:19px;color:var(--dim)}
-.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
-.data{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--line2)}
-.cell{padding:22px 20px 30px 0}
-.cell+.cell{padding-left:20px;border-left:1px solid var(--line)}
-.cell .mono{color:var(--faint)}
-.cell b{display:block;margin-top:10px;font-size:clamp(30px,3.4vw,52px);font-weight:500;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-
-/* Section frame */
-section{position:relative;padding:150px 0}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:28px;margin-bottom:64px;border-bottom:1px solid var(--line2)}
-.sec-head h2{font-size:clamp(38px,5vw,76px);font-weight:600;letter-spacing:-.045em;line-height:.98;max-width:16ch}
-.sec-head .mono{color:var(--dim)}
-.idx{display:block;margin-bottom:22px;color:var(--acc)}
-
-/* Capabilities index */
-.caps{list-style:none;border-top:1px solid var(--line)}
-.cap a{display:grid;grid-template-columns:80px minmax(0,1.2fr) minmax(0,1fr) 40px;align-items:center;gap:24px;padding:30px 0;border-bottom:1px solid var(--line);transition:background .35s,padding .5s var(--ease)}
-.cap .n{font-family:var(--mono);font-size:13px;color:var(--faint)}
-.cap h3{font-size:clamp(24px,2.4vw,36px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
-.cap p{font-size:16px;line-height:1.55;color:var(--dim);opacity:.75;transition:opacity .3s}
-.cap .go{justify-self:end;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line2);transition:background .3s,color .3s,transform .4s var(--ease)}
-.cap a:hover{background:linear-gradient(90deg,rgba(var(--acc-rgb),.07),transparent 70%);padding-left:16px}
-.cap a:hover .n{color:var(--acc)}
-.cap a:hover p{opacity:1}
-.cap a:hover .go{background:var(--acc);color:var(--brand);border-color:var(--acc);transform:rotate(-45deg)}
-
-/* Footprint */
-.foot-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:60px;align-items:center}
-.globe-box{position:relative;aspect-ratio:1;max-width:640px;width:100%}
-#globe{width:100%;height:100%}
-.globe-hud{position:absolute;inset:0;pointer-events:none}
-.globe-hud .mono{position:absolute;color:var(--faint);font-size:11px}
-.globe-hud .tl{top:0;left:0}.globe-hud .br{bottom:0;right:0;text-align:right}
-.globe-hud .cur{color:var(--acc)}
-.nodes{list-style:none;border-top:1px solid var(--line);max-height:560px;overflow:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
-.node button{width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 4px;border-bottom:1px solid var(--line);text-align:left;transition:background .25s}
-.node .dot{width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--faint);transition:background .25s,box-shadow .25s}
-.node b{display:block;font-size:17px;font-weight:500;letter-spacing:-.01em}
-.node span{display:block;font-size:14.5px;line-height:1.5;color:var(--dim);margin-top:2px}
-.node em{font-family:var(--mono);font-style:normal;font-size:11px;color:var(--faint);letter-spacing:.04em;white-space:nowrap;padding-top:5px}
-.node button:hover,.node button[aria-pressed=true]{background:rgba(255,255,255,.03)}
-.node button[aria-pressed=true] .dot{background:var(--acc);box-shadow:0 0 0 4px rgba(var(--acc-rgb),.18)}
-.node button[aria-pressed=true] b{color:var(--acc)}
-.note{margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.04em}
-
-/* Record (firsts) */
-.record{background:var(--bg2);border-block:1px solid var(--line)}
-.rec-grid{display:grid;grid-template-columns:.8fr 1.4fr;gap:80px;align-items:start}
-.big-n{font-size:clamp(140px,18vw,280px);font-weight:600;letter-spacing:-.07em;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)}
-.rec-grid .sticky{position:sticky;top:120px}
-.rec-grid .sticky p{margin-top:28px;color:var(--dim);max-width:34ch}
-.log{list-style:none;counter-reset:f;border-top:1px solid var(--line)}
-.log li{counter-increment:f;display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:26px 0;border-bottom:1px solid var(--line);font-size:clamp(19px,1.7vw,24px);line-height:1.35;letter-spacing:-.015em;transition:color .3s}
-.log li::before{content:"FIRST / " counter(f,decimal-leading-zero);font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--faint);padding-top:7px;transition:color .3s}
-.log li:hover::before{color:var(--acc)}
-
-/* Transmission (Jack) */
-.tx-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:end}
-.monitor{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line2);overflow:hidden}
-.monitor video{position:absolute;inset:0}
-.monitor video{width:100%;height:100%;object-fit:cover;filter:none}
-.monitor.playing video{filter:none}
-.mon-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 30%,transparent 65%,rgba(0,0,0,.6));transition:opacity .4s}
-.monitor.playing .mon-ui{opacity:0;pointer-events:none}
-.mon-row{display:flex;justify-content:space-between;gap:16px}
-.rec{display:inline-flex;align-items:center;gap:8px}
-.rec i{width:8px;height:8px;border-radius:50%;background:#ff4d3d;animation:blink 1.4s steps(2,start) infinite}
-@keyframes blink{to{visibility:hidden}}
-.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 24px 0 20px;background:var(--text);color:var(--brand);font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;transition:background .25s}
-.play:hover{background:var(--brand-blue);color:#fff}
-.tx-side h2{font-size:clamp(34px,3.6vw,56px);font-weight:600;letter-spacing:-.045em;line-height:1}
-.tx-side p{margin-top:22px;color:var(--dim)}
-.tx-side .who{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
-.feed{margin-top:96px;border-top:1px solid var(--line2)}
-.feed-head{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
-.feed a{display:grid;grid-template-columns:170px minmax(0,1fr) 160px 30px;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);transition:background .3s,padding .5s var(--ease)}
-.feed a:hover{background:rgba(255,255,255,.025);padding-left:12px}
-.feed .t{font-size:clamp(18px,1.6vw,22px);letter-spacing:-.015em;line-height:1.3}
-.feed .mono{color:var(--faint);font-size:11.5px}
-.feed a:hover .k{color:var(--acc)}
-
-/* Fuel cycle strip */
-.cycle-strip{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line2);position:relative}
-.stage{padding:26px 18px 30px 0;position:relative}
-.stage+.stage{padding-left:18px;border-left:1px solid var(--line)}
-.stage .mono{color:var(--faint)}
-.stage h3{margin:14px 0 10px;font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.15}
-.stage p{font-size:15px;line-height:1.55;color:var(--dim)}
-.stage::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--text)}
-.stage+.stage::before{left:-4px}
-.cycle-strip::after{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--acc);transition:width 2.4s var(--ease)}
-.cycle-strip.in::after{width:100%}
-
-/* Contact */
-.contact{padding:170px 0 140px;overflow:hidden}
-.contact h2{font-size:clamp(64px,11vw,190px);font-weight:600;letter-spacing:-.065em;line-height:.86}
-.contact h2 span{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.45)}
-.c-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-top:80px;border-top:1px solid var(--line2)}
-.c-cell{padding:28px 24px 0 0}
-.c-cell+.c-cell{padding-left:24px;border-left:1px solid var(--line)}
-.c-cell .mono{color:var(--faint);display:block;margin-bottom:14px}
-.c-cell p,.c-cell a{font-size:19px;line-height:1.5}
-.c-cell a:hover{color:var(--acc)}
-.c-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:56px}
-
-footer{border-top:1px solid var(--line);padding:30px 0 90px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer .mono{color:var(--faint);font-size:11.5px}
-footer a:hover{color:var(--text)}
-
-/* Concept tag for reviewers */
-.concept{position:fixed;right:16px;bottom:16px;z-index:150;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;background:rgba(1,29,71,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line2);font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.concept b{color:var(--text);font-weight:500}
-.concept a{padding:7px 10px;background:var(--text);color:var(--brand)}
-.concept a+a{background:transparent;color:var(--text);border:1px solid var(--line2)}
-.concept a:hover{background:var(--brand-blue);color:#fff}
-
-@media (max-width:1100px){
-  .links,.clock{display:none}
-  .menu{display:block}
-  .foot-grid,.rec-grid,.tx-grid{grid-template-columns:1fr;gap:56px}
-  .rec-grid .sticky{position:static}
-  .globe-box{margin:0 auto}
-  .cap a{grid-template-columns:56px minmax(0,1fr) 40px}
-  .cap p{grid-column:2;grid-row:2;opacity:1}
-  .cap .go{grid-column:3;grid-row:1}
-  .cycle-strip{grid-template-columns:repeat(3,1fr)}
-  .stage:nth-child(4){padding-left:0;border-left:0}
-  .stage:nth-child(n+4){border-top:1px solid var(--line)}
-  .feed a{grid-template-columns:1fr 30px}
-  .feed a .mono:not(.k){display:none}
-  .feed a .k{grid-column:1/-1}
-}
-@media (max-width:720px){
-  body{font-size:17px}
-  section{padding:100px 0}
-  .nav-r .btn{display:none}
-  .hero-top .wrap>span:last-child{display:none}
-  .hero-sub{flex-direction:column;align-items:flex-start}
-  .data,.c-grid{grid-template-columns:1fr 1fr}
-  .cell:nth-child(3){padding-left:0;border-left:0}
-  .cell:nth-child(n+3){border-top:1px solid var(--line)}
-  .c-grid{grid-template-columns:1fr}
-  .c-cell,.c-cell+.c-cell{padding:24px 0;border-left:0;border-bottom:1px solid var(--line)}
-  .sec-head{flex-direction:column;align-items:flex-start}
-  .log li{grid-template-columns:1fr;gap:6px}
-  .cycle-strip{grid-template-columns:1fr 1fr}
-  .stage:nth-child(odd){padding-left:0;border-left:0}.stage:nth-child(4){padding-left:18px;border-left:1px solid var(--line)}
-  .stage:nth-child(n+3){border-top:1px solid var(--line)}
-  .concept span{display:none}
-  .node button{grid-template-columns:22px minmax(0,1fr)}
-  .node em{display:none}
-  .guides div{grid-template-columns:repeat(2,1fr)}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .js .rv{opacity:1;transform:none}
-}
-</style>
+<link rel="stylesheet" href="c.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -263,9 +28,9 @@ footer a:hover{color:var(--text)}
     </a>
     <nav aria-label="Primary"><ul class="links">
       <li><a href="#capabilities">Capabilities</a></li>
-      <li><a href="#footprint">Footprint</a></li>
-      <li><a href="#record">Record</a></li>
       <li><a href="#leadership">Leadership</a></li>
+      <li><a href="news/">News</a></li>
+      <li><a href="history/">Our story</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul></nav>
     <div class="nav-r">
@@ -283,6 +48,8 @@ footer a:hover{color:var(--text)}
   <a href="#leadership"><span class="mono">04</span>Leadership</a>
   <a href="#cycle"><span class="mono">05</span>Fuel cycle</a>
   <a href="#contact"><span class="mono">06</span>Contact</a>
+  <a href="news/"><span class="mono">07</span>News</a>
+  <a href="history/"><span class="mono">08</span>Our story</a>
   <p class="mono">+1 202-483-4959 · Washington, D.C.</p>
 </nav>
 
@@ -320,13 +87,13 @@ footer a:hover{color:var(--text)}
       <span class="mono">07 services</span>
     </div>
     <ul class="caps">
-      <li class="cap rv"><a href="../services/front-end-transportation/"><span class="n">01</span><h3>Front-end transportation</h3><p>Natural and enriched uranium, from ore concentrate to highly enriched material, on six continents.</p><span class="go" aria-hidden="true">→</span></a></li>
-      <li class="cap rv"><a href="../services/back-end-transportation/"><span class="n">02</span><h3>Back-end transportation</h3><p>Hundreds of spent fuel shipments managed. Cask design and licensing since the 1950s.</p><span class="go" aria-hidden="true">→</span></a></li>
-      <li class="cap rv"><a href="../services/licensing-regulatory/"><span class="n">03</span><h3>Licensing &amp; regulatory</h3><p>Import and export licenses worldwide, and compliance with U.S. and international regulators.</p><span class="go" aria-hidden="true">→</span></a></li>
-      <li class="cap rv"><a href="../services/specialized-equipment/"><span class="n">04</span><h3>Specialized equipment</h3><p>Cylinders, casks, cradles and overpacks, kept certified, with fast returns to cut rental costs.</p><span class="go" aria-hidden="true">→</span></a></li>
-      <li class="cap rv"><a href="../services/research-industrial-isotopes/"><span class="n">05</span><h3>Research &amp; industrial isotopes</h3><p>Procurement and time-critical, door-to-door transport from supplier to end user.</p><span class="go" aria-hidden="true">→</span></a></li>
-      <li class="cap rv"><a href="../services/foreign-spent-fuel-returns/"><span class="n">06</span><h3>Foreign spent fuel returns</h3><p>Returning U.S.-origin research reactor fuel under the RERTR nonproliferation program.</p><span class="go" aria-hidden="true">→</span></a></li>
-      <li class="cap rv"><a href="../services/transport-services-russia/"><span class="n">07</span><h3>Transport services from Russia</h3><p>Authorizations, compliance and shipment monitoring for material moving to and from Russia.</p><span class="go" aria-hidden="true">→</span></a></li>
+      <li class="cap rv"><a href="services/front-end-transportation/"><span class="n">01</span><h3>Front-end transportation</h3><p>Natural and enriched uranium, from ore concentrate to highly enriched material, on six continents.</p><span class="go" aria-hidden="true">→</span></a></li>
+      <li class="cap rv"><a href="services/back-end-transportation/"><span class="n">02</span><h3>Back-end transportation</h3><p>Hundreds of spent fuel shipments managed. Cask design and licensing since the 1950s.</p><span class="go" aria-hidden="true">→</span></a></li>
+      <li class="cap rv"><a href="services/licensing-regulatory/"><span class="n">03</span><h3>Licensing &amp; regulatory</h3><p>Import and export licenses worldwide, and compliance with U.S. and international regulators.</p><span class="go" aria-hidden="true">→</span></a></li>
+      <li class="cap rv"><a href="services/specialized-equipment/"><span class="n">04</span><h3>Specialized equipment</h3><p>Cylinders, casks, cradles and overpacks, kept certified, with fast returns to cut rental costs.</p><span class="go" aria-hidden="true">→</span></a></li>
+      <li class="cap rv"><a href="services/research-industrial-isotopes/"><span class="n">05</span><h3>Research &amp; industrial isotopes</h3><p>Procurement and time-critical, door-to-door transport from supplier to end user.</p><span class="go" aria-hidden="true">→</span></a></li>
+      <li class="cap rv"><a href="services/foreign-spent-fuel-returns/"><span class="n">06</span><h3>Foreign spent fuel returns</h3><p>Returning U.S.-origin research reactor fuel under the RERTR nonproliferation program.</p><span class="go" aria-hidden="true">→</span></a></li>
+      <li class="cap rv"><a href="services/transport-services-russia/"><span class="n">07</span><h3>Transport services from Russia</h3><p>Authorizations, compliance and shipment monitoring for material moving to and from Russia.</p><span class="go" aria-hidden="true">→</span></a></li>
     </ul>
   </div>
 </section>
@@ -398,10 +165,10 @@ footer a:hover{color:var(--text)}
       </div>
     </div>
     <div class="feed">
-      <div class="feed-head"><span class="mono dim" data-scramble>Latest</span><a class="mono dim" href="../news/">All news →</a></div>
-      <a href="../news/jack-edlow-keynote-nea-stockholm/"><span class="mono k">Keynote</span><span class="t">Jack Edlow delivers the keynote at the Nuclear Energy Agency’s Bridging Law and Technology Workshop</span><span class="mono">Dec 2025 · Stockholm</span><span aria-hidden="true">→</span></a>
-      <a href="../news/jack-edlow-nuclear-cast-interview/"><span class="mono k">Interview</span><span class="t">Challenges of transporting radioactive material: Jack Edlow on the Nuclear Cast</span><span class="mono">N2TE · Brazil</span><span aria-hidden="true">→</span></a>
-      <a href="../news/patram-2025-san-antonio/"><span class="mono k">Conference</span><span class="t">Edlow International at PATRAM 2025, the leading forum on packaging and transporting radioactive materials</span><span class="mono">Aug 2025 · San Antonio</span><span aria-hidden="true">→</span></a>
+      <div class="feed-head"><span class="mono dim" data-scramble>Latest</span><a class="mono dim" href="news/">All news →</a></div>
+      <a href="news/jack-edlow-keynote-nea-stockholm/"><span class="mono k">Keynote</span><span class="t">Jack Edlow delivers the keynote at the Nuclear Energy Agency’s Bridging Law and Technology Workshop</span><span class="mono">Dec 2025 · Stockholm</span><span aria-hidden="true">→</span></a>
+      <a href="news/jack-edlow-nuclear-cast-interview/"><span class="mono k">Interview</span><span class="t">Challenges of transporting radioactive material: Jack Edlow on the Nuclear Cast</span><span class="mono">N2TE · Brazil</span><span aria-hidden="true">→</span></a>
+      <a href="news/patram-2025-san-antonio/"><span class="mono k">Conference</span><span class="t">Edlow International at PATRAM 2025, the leading forum on packaging and transporting radioactive materials</span><span class="mono">Aug 2025 · San Antonio</span><span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -434,111 +201,43 @@ footer a:hover{color:var(--text)}
       <div class="c-cell rv" style="--d:.06s"><span class="mono">Direct</span><a href="tel:+12024834959">+1 202-483-4959</a><br><a href="mailto:mconde@edlow.com">mconde@edlow.com</a></div>
       <div class="c-cell rv" style="--d:.12s"><span class="mono">Your contact</span><p>Marilena Conde<br><span class="dim" style="font-size:16px">Vice President, Business Logistics &amp; Air Transport</span></p></div>
     </div>
-    <div class="c-actions rv">
-      <a class="btn solid" href="../#contact">Send a message <span class="arr">→</span></a>
-      <a class="btn" href="tel:+12024834959">Call Washington</a>
-    </div>
+<form class="c-form rv" id="form" novalidate>
+  <div class="fld"><label for="fn">First name *</label><input id="fn" name="first" required autocomplete="given-name"></div>
+  <div class="fld"><label for="ln">Last name *</label><input id="ln" name="last" required autocomplete="family-name"></div>
+  <div class="fld"><label for="em">Work email *</label><input id="em" name="email" type="email" required autocomplete="email"></div>
+  <div class="fld"><label for="co">Company</label><input id="co" name="company" autocomplete="organization"></div>
+  <div class="fld full"><label for="sv">Service</label><select id="sv" name="service">
+    <option>General inquiry</option>
+    <option data-k="front-end">Front-end transportation</option>
+    <option data-k="back-end">Back-end transportation</option>
+    <option data-k="licensing">Licensing &amp; regulatory</option>
+    <option data-k="equipment">Specialized equipment</option>
+    <option data-k="isotopes">Research &amp; industrial isotopes</option>
+    <option data-k="spent-fuel">Foreign spent fuel returns</option>
+    <option data-k="russia">Transport services from Russia</option>
+  </select></div>
+  <div class="fld full"><label for="ms">What needs to move, and where?</label><textarea id="ms" name="message" rows="4"></textarea></div>
+  <div class="fld full form-foot"><span class="mono dim">We reply within one business day</span><button class="btn solid" type="submit">Send message <span class="arr">→</span></button></div>
+  <div class="sent" role="status"><span class="mono acc">Message received</span><b>Thank you.</b><p>A member of our Washington, D.C. team will be in touch shortly.</p></div>
+</form>
   </div>
 </section>
 </main>
 
-<footer>
+<footer class="c-foot">
   <div class="wrap">
-    <span class="mono">© 2026 Edlow International Company</span>
-    <span class="mono"><a href="../history/">Our story</a> · <a href="../news/">News</a> · <a href="../">Current design</a></span>
+    <div class="foot-cols">
+      <div><a class="brand" href="#top" aria-label="Edlow International, top of page"><svg viewBox="0 0 38 36" fill="currentColor" aria-hidden="true"><path d="M0 2.5h27V0l11 6-11 6V9.5H0z"/><path d="M0 14.5h27V12l11 6-11 6v-2.5H0z"/><path d="M0 26.5h27V24l11 6-11 6v-2.5H0z"/></svg><span>EDLOW INTERNATIONAL</span></a><p class="dim">Nuclear transportation, licensing and fuel cycle consulting since 1957.</p></div>
+      <div><span class="mono">Company</span><a href="history/">Our story</a><a href="news/">News</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></div>
+      <div><span class="mono">Capabilities</span><a href="services/front-end-transportation/">Front-end transportation</a><a href="services/back-end-transportation/">Back-end transportation</a><a href="services/licensing-regulatory/">Licensing &amp; regulatory</a><a href="services/specialized-equipment/">Specialized equipment</a><a href="services/research-industrial-isotopes/">Research &amp; industrial isotopes</a><a href="services/foreign-spent-fuel-returns/">Foreign spent fuel returns</a><a href="services/transport-services-russia/">Transport from Russia</a></div>
+      <div><span class="mono">Washington, D.C.</span><p>1828 L Street NW, Suite 404<br>Washington, DC 20036</p><a href="tel:+12024834959">+1 202-483-4959</a><a href="mailto:mconde@edlow.com">mconde@edlow.com</a></div>
+    </div>
+    <div class="foot-base"><span class="mono">© 2026 Edlow International Company</span><span class="mono">38.9036° N · 77.0425° W</span></div>
   </div>
 </footer>
 
 <div class="concept" role="note"><span>Concept <b>C · Edlow navy</b></span><a href="../">Current design</a><a href="../concept-defense/">Concept B</a></div>
 
-<script>
-(()=>{
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* Header */
-const hdr=document.getElementById('hdr');
-const onScroll=()=>hdr.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
-
-/* Phone menu */
-const mb=document.getElementById('menuBtn'),sh=document.getElementById('sheet');
-const setM=o=>{sh.hidden=!o;mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':'';if(o)hdr.classList.add('solid');else onScroll()};
-mb.onclick=()=>setM(sh.hidden);sh.querySelectorAll('a').forEach(a=>a.onclick=()=>setM(false));addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
-
-/* Washington, D.C. time */
-const clock=document.getElementById('clock');
-const fmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
-const tick=()=>{clock.textContent='DC '+fmt.format(new Date())};tick();setInterval(tick,1000);
-
-/* Active nav */
-const navLinks=[...document.querySelectorAll('.links a')];
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-navLinks.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));s&&so.observe(s)});
-
-/* Text decode on labels */
-const glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
-const decode=el=>{const final=el.dataset.final||(el.dataset.final=el.textContent);if(reduce)return;const t0=performance.now(),dur=650;clearTimeout(el._t);el._t=setTimeout(()=>{el.textContent=final},dur+120);const step=now=>{const p=Math.min(1,(now-t0)/dur);el.textContent=[...final].map((c,i)=>c===' '||i<final.length*p?c:glyphs[Math.random()*glyphs.length|0]).join('');if(p<1)requestAnimationFrame(step);else el.textContent=final};requestAnimationFrame(step)};
-
-/* Reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');if(e.target.hasAttribute('data-scramble'))decode(e.target);io.unobserve(e.target)}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv,[data-scramble],#strip').forEach(el=>io.observe(el));
-
-/* Video */
-const mon=document.getElementById('monitor'),vid=document.getElementById('vid');
-document.getElementById('play').onclick=()=>{mon.classList.add('playing');vid.controls=true;vid.currentTime=0;vid.play().catch(()=>{})};
-vid.addEventListener('ended',()=>{mon.classList.remove('playing');vid.controls=false;vid.currentTime=12});
-
-/* Footprint: places from Edlow's own history and services */
-const N=[
- ['Washington, D.C.','Headquarters, 1828 L Street NW. Edlow International was founded here in 1969.',38.90,-77.04],
- ['Sweden','The first spent-fuel cask built by private industry, for AB Atomenergi. The 2025 NEA keynote, Stockholm.',59.33,18.07],
- ['Geneva','The 1958 Atoms for Peace conference, where the first spent-fuel cask order took shape.',46.20,6.14],
- ['France','The first export of U.S. natural uranium to France for enrichment.',48.86,2.35],
- ['Russia','The first export of U.S. natural uranium to Russia for enrichment, and transport services from Russia.',59.94,30.31],
- ['Europe','Director of European Activities.',48.21,16.37],
- ['Tarapur, India','The first nuclear sale and shipment that required a U.S. presidential executive order.',19.83,72.68],
- ['China','The first U.S. sale and export of nuclear transport packages to the People’s Republic of China.',39.90,116.40],
- ['Greece','Critical return of U.S.-origin research reactor fuel.',37.98,23.73],
- ['Colombia','Critical return of U.S.-origin research reactor fuel.',4.71,-74.07],
- ['Chile','Critical return of U.S.-origin research reactor fuel.',-33.45,-70.67],
- ['South America','Representative for South American activities, Buenos Aires.',-34.60,-58.38],
- ['South Africa','Spent-fuel casks designed, built and delivered.',-26.20,28.05],
- ['Antarctica','Spent-fuel casks delivered, even to Antarctica.',-77.85,166.67]
-];
-const fmtC=(la,lo)=>`${Math.abs(la).toFixed(2)}° ${la>=0?'N':'S'} · ${Math.abs(lo).toFixed(2)}° ${lo>=0?'E':'W'}`;
-const ul=document.getElementById('nodes');
-N.forEach((n,i)=>{const li=document.createElement('li');li.className='node';li.innerHTML=`<button type="button" aria-pressed="${i===0}"><span class="dot"></span><span><b>${n[0]}</b><span>${n[1]}</span></span><em>${fmtC(n[2],n[3])}</em></button>`;li.firstChild.onclick=()=>focusNode(i,true);ul.appendChild(li)});
-let active=0,auto=true;
-
-const cv=document.getElementById('globe'),ctx=cv.getContext('2d');
-let W,R,dpr;const size=()=>{dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;cv.width=W*dpr;cv.height=W*dpr;R=W*.44};size();addEventListener('resize',size);
-const rad=Math.PI/180,ll=(la,lo)=>[Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad),Math.cos(la*rad)*Math.cos(lo*rad)];
-const pts=[];for(let i=0;i<2200;i++){const y=1-2*(i+.5)/2200,r=Math.sqrt(1-y*y),t=i*2.39996;pts.push([r*Math.sin(t),y,r*Math.cos(t)])}
-const arcs=N.slice(1).map((n,k)=>{const A=ll(N[0][2],N[0][3]),B=ll(n[2],n[3]);const d=Math.acos(Math.max(-1,Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])));const a=[];for(let s=0;s<=64;s++){const t=s/64,sa=Math.sin((1-t)*d)/Math.sin(d),sb=Math.sin(t*d)/Math.sin(d),h=1+.2*d/Math.PI*2*Math.sin(Math.PI*t);a.push([(sa*A[0]+sb*B[0])*h,(sa*A[1]+sb*B[1])*h,(sa*A[2]+sb*B[2])*h])}return{a,i:k+1,off:k*.29%1}});
-let rot=77*rad,tilt=.5,tRot=rot,tTilt=tilt;
-const P=([x,y,z])=>{const ca=Math.cos(rot),sa=Math.sin(rot);let X=x*ca+z*sa,Z=-x*sa+z*ca;const ct=Math.cos(tilt),st=Math.sin(tilt);const Y=y*ct-Z*st;Z=y*st+Z*ct;return[W/2+X*R,W/2-Y*R,Z]};
-function focusNode(i,user){active=i;if(user)auto=false;const n=N[i];tRot=-n[3]*rad;tTilt=Math.max(-1.1,Math.min(1.1,n[2]*rad*.85));
- [...ul.children].forEach((li,j)=>li.firstChild.setAttribute('aria-pressed',j===i));document.getElementById('gname').textContent=n[0];document.getElementById('gcoord').textContent=fmtC(n[2],n[3])}
-focusNode(0);
-let vis=true;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(cv);
-let lastAuto=performance.now();
-function draw(t){requestAnimationFrame(draw);if(!vis)return;
- if(auto&&!reduce&&t-lastAuto>3800){lastAuto=t;focusNode((active+1)%N.length)}
- let dr=((tRot-rot+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;rot+=dr*.05;tilt+=(tTilt-tilt)*.05;
- ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,W);
- ctx.strokeStyle='rgba(255,255,255,.14)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(W/2,W/2,R,0,7);ctx.stroke();
- ctx.strokeStyle='rgba(255,255,255,.05)';for(const k of [.55,.8]){ctx.beginPath();ctx.arc(W/2,W/2,R*k,0,7);ctx.stroke()}
- for(const p of pts){const[x,y,z]=P(p);if(z<0)continue;ctx.fillStyle=`rgba(255,255,255,${.06+.5*z*z})`;const s=.8+z*1.1;ctx.fillRect(x-s/2,y-s/2,s,s)}
- for(const r of arcs){const pr=r.a.map(P),on=r.i===active;ctx.lineWidth=on?1.6:1;ctx.strokeStyle=on?'rgba(98,180,238,.95)':'rgba(255,255,255,.13)';ctx.beginPath();let pen=false;for(const q of pr){if(q[2]>-.02){pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true}else pen=false}ctx.stroke();
-  if(!reduce){const head=((t*.00012)+r.off)%1,q=pr[Math.floor(head*64)];if(q&&q[2]>0){ctx.fillStyle=on?'#62b4ee':'rgba(255,255,255,.75)';ctx.fillRect(q[0]-1.2,q[1]-1.2,2.4,2.4)}}}
- N.forEach((n,i)=>{const[x,y,z]=P(ll(n[2],n[3]));if(z<0)return;const on=i===active;
-  ctx.fillStyle=on?'#62b4ee':'#ffffff';ctx.fillRect(x-(on?3:2),y-(on?3:2),on?6:4,on?6:4);
-  if(on){const s=14+6*Math.sin(t/300);ctx.strokeStyle='rgba(98,180,238,.85)';ctx.lineWidth=1;ctx.beginPath();
-   ctx.moveTo(x-s,y-s+5);ctx.lineTo(x-s,y-s);ctx.lineTo(x-s+5,y-s);ctx.moveTo(x+s-5,y-s);ctx.lineTo(x+s,y-s);ctx.lineTo(x+s,y-s+5);
-   ctx.moveTo(x+s,y+s-5);ctx.lineTo(x+s,y+s);ctx.lineTo(x+s-5,y+s);ctx.moveTo(x-s+5,y+s);ctx.lineTo(x-s,y+s);ctx.lineTo(x-s,y+s-5);ctx.stroke();
-   ctx.font='500 11px "Geist Mono",monospace';ctx.fillStyle='#62b4ee';ctx.fillText(n[0].toUpperCase(),x+s+8,y+4)}})
-}
-requestAnimationFrame(draw);
-})();
-</script>
+<script src="c.js"></script>
 </body>
 </html>

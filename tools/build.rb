@@ -530,3 +530,7 @@ hist = JSON.parse(File.read(File.join(ROOT, 'content', 'history-source.json'), e
 write(File.join(ROOT, 'history', 'index.html'),
       layout(up: '../', title: 'Our story', desc: 'How Samuel Edlow went from a Fort Wayne scrapyard to founding Edlow International, in his own words.',
              image: "#{IMG}/harbor-sunset.jpg", active: 'about', body: history_body(hist, '../'), body_class: 'story-page'), fonts, styler)
+
+# Concept C (Edlow navy) pages
+require_relative 'build-c'
+build_c_site

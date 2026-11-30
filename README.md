@@ -20,7 +20,7 @@ Add the direct-link ending to the site address to open a specific style, for exa
 | --- | --- | --- |
 | A: Current design (three colour styles) | `/` | Full site |
 | B: Defense-tech (black, technical, interactive footprint globe) | `/concept-defense/` | Homepage; links into the current site’s inner pages |
-| C: Edlow navy (Concept B’s layout in Edlow’s brand navy #012C6F and blue #1C79BA, full-colour photos) | `/concept-edlow/` | Homepage; links into the current site’s inner pages |
+| C: Edlow navy (Concept B’s layout in Edlow’s brand navy #012C6F and blue #1C79BA, full-colour photos) | `/concept-edlow/` | **Chosen direction.** Full site: homepage with contact form, 7 services, news + 7 articles, Our story |
 
 ## What's in it
 
@@ -30,6 +30,7 @@ Add the direct-link ending to the site address to open a specific style, for exa
 | `services/<name>/index.html` | Seven service pages (front end, back end, licensing, equipment, isotopes, spent fuel returns, transport from Russia) |
 | `assets/site.css` | The shared design: colours for all three styles, fonts, layout |
 | `assets/site.js` | Shared behaviour: menu, animations, style switcher, globe, video, contact form |
+| `concept-edlow/c.css`, `c.js`, `tools/build-c.rb` | Concept C’s design, behaviour and page builder (run by `tools/build.rb`) |
 | `tools/build.rb` | Builds the service, news and Our story pages. Service text is in `tools/data/services.rb`; news and history text is in `content/`. After editing, run `ruby tools/build.rb` |
 | `assets/img`, `assets/video`, `assets/fonts` | Photos, Jack’s video, and the self-hosted fonts (SIL Open Font License, see `OFL-*.txt`) |
 
