@@ -538,3 +538,7 @@ build_c_site
 # Concept C2 (two navigation versions)
 require_relative 'build-c2'
 build_c2_site
+
+# Concept C3 (the chosen logo-menu direction, refined)
+require_relative 'build-c3'
+build_c3_site

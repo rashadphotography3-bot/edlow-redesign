@@ -750,3 +750,15 @@ footer{font-size:15.5px}
 [data-theme=daylight] .nc-media.quote{--gold:#7fb2ff}
 .news-rest .nc-media.quote{padding:26px}
 .news-rest .nc-media.quote blockquote{font-size:22px}
+
+/* Homepage "On the global stage": a wider row and taller cards, so the photos of Jack and the conferences carry it */
+@media (min-width:1081px){
+  .stage-row{margin-top:96px}
+  .stage-row .row-head,.stage-row .events{width:min(1640px,calc(100vw - 64px));margin-left:50%;translate:-50% 0}
+  .stage-row .events{gap:14px}
+  .stage-row .event{min-height:clamp(560px,40vw,700px)}
+  .stage-row .event h3{font-size:clamp(23px,1.7vw,30px)}
+  .stage-row .event.photo img{object-position:50% 28%}
+  .stage-row .event.photo .ev-body{text-shadow:0 1px 14px rgba(var(--shade-rgb),.7)}
+  .stage-row .event.photo::after{background:linear-gradient(180deg,rgba(var(--shade-rgb),0) 40%,rgba(var(--shade-rgb),.62) 64%,rgba(var(--shade-rgb),.96) 92%)}
+}
