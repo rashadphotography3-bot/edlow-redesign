@@ -20,7 +20,9 @@ Add the direct-link ending to the site address to open a specific style, for exa
 | --- | --- | --- |
 | A: Current design (three colour styles) | `/` | Full site |
 | B: Defense-tech (black, technical, interactive footprint globe) | `/concept-defense/` | Homepage; links into the current site’s inner pages |
-| C: Edlow navy (Concept B’s layout in Edlow’s brand navy #012C6F and blue #1C79BA, full-colour photos) | `/concept-edlow/` | **Chosen direction.** Full site: homepage with contact form, 7 services, news + 7 articles, Our story |
+| C: Edlow navy (Concept B’s layout in Edlow’s brand navy #012C6F and blue #1C79BA, full-colour photos) | `/concept-edlow/` | Full site: homepage with contact form, 7 services, news + 7 articles, Our story |
+| C2 · Logo menu: “Manifest” design in Edlow navy and paper white; the logo’s three arrows open the menu | `/c2-logo-menu/` | **Current direction.** Full site mirroring edlow.com: About (story, team, locations, related links), Experience & Innovation, Services + 7, News + 7, Contact |
+| C2 · Services rail: same as above, with the seven services along the top edge | `/c2-services-rail/` | Full site, alternative navigation |
 
 ## What's in it
 

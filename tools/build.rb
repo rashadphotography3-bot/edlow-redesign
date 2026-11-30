@@ -534,3 +534,7 @@ write(File.join(ROOT, 'history', 'index.html'),
 # Concept C (Edlow navy) pages
 require_relative 'build-c'
 build_c_site
+
+# Concept C2 (two navigation versions)
+require_relative 'build-c2'
+build_c2_site
