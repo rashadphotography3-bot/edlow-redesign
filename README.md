@@ -20,6 +20,7 @@ Add the direct-link ending to the site address to open a specific style, for exa
 | --- | --- | --- |
 | A: Current design (three colour styles) | `/` | Full site |
 | B: Defense-tech (black, technical, interactive footprint globe) | `/concept-defense/` | Homepage; links into the current site’s inner pages |
+| C: Edlow navy (Concept B’s layout in Edlow’s brand navy #012C6F and blue #1C79BA, full-colour photos) | `/concept-edlow/` | Homepage; links into the current site’s inner pages |
 
 ## What's in it
 
