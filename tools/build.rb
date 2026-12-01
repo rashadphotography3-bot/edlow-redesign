@@ -188,7 +188,7 @@ def layout(up:, title:, desc:, image:, active:, body:, contact: nil, body_class:
         </div>
         <div><h4>Company</h4><ul><li><a href="#{up}#about">About</a></li><li><a href="#{up}history/">Our story</a></li><li><a href="#{up}#team">Team</a></li><li><a href="#{up}news/">News &amp; events</a></li></ul></div>
         <div><h4>Services</h4><ul>#{foot_svcs}</ul></div>
-        <div><h4>Contact</h4><ul><li>1828 L Street NW, Suite 404</li><li>Washington, DC 20036</li><li><a href="tel:+12024834959">+1 202-483-4959</a></li><li><a href="mailto:mconde@edlow.com">mconde@edlow.com</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li>1828 L Street NW, Suite 404</li><li>Washington, DC 20036</li><li><a href="tel:+12024834959">+1 202-483-4959</a></li><li>Fax +1 202-483-4840</li></ul></div>
       </div>
       <div class="word" aria-hidden="true">Edlow</div>
       <div class="foot-bottom"><span>© 2026 Edlow International Company</span><span>Washington, D.C., USA</span></div>
@@ -215,8 +215,8 @@ def contact_band(up, heading, service = nil)
       </div>
       <div class="rv" style="--d:.12s">
         <div class="cta-person">
-          <div class="avatar ph"><div class="crop" style="--nw:339;--x:129;--y:5;--w:150;--h:150"><img src="#{IMG}/marilena-conde.png" alt="Marilena Conde" loading="lazy"></div></div>
-          <div><b>Marilena Conde</b><span>Vice President, Business Logistics &amp; Air Transport</span><a href="tel:+12024834959">+1 202-483-4959</a><a href="mailto:mconde@edlow.com">mconde@edlow.com</a></div>
+          <div class="avatar office" aria-hidden="true">#{LOGO}</div>
+          <div><b>Washington, D.C. office</b><span>1828 L Street NW, Suite 404 · Fax +1 202-483-4840</span><a href="tel:+12024834959">+1 202-483-4959</a></div>
         </div>
         <div class="cta-actions">
           <a href="#{up}#{q}#contact" class="btn btn-gold">Send us a message <span class="arr">→</span></a>

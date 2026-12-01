@@ -18,12 +18,13 @@ Add the direct-link ending to the site address to open a specific style, for exa
 
 | Concept | Link ending | Status |
 | --- | --- | --- |
-| A: Current design (three colour styles) | `/` | Full site |
+| A: Current design (three colour styles). Chosen direction (Dec 2026); now includes Concept C’s interactive footprint globe on the homepage | `/` | **Current direction.** Full site |
+| A v1: the A homepage before the footprint globe was added | `/a-v1/` | Saved (homepage only) |
 | B: Defense-tech (black, technical, interactive footprint globe) | `/concept-defense/` | Homepage; links into the current site’s inner pages |
 | C: Edlow navy (Concept B’s layout in Edlow’s brand navy #012C6F and blue #1C79BA, full-colour photos) | `/concept-edlow/` | Full site: homepage with contact form, 7 services, news + 7 articles, Our story |
 | C2 · Logo menu: “Manifest” design in Edlow navy and paper white; the logo’s three arrows open the menu | `/c2-logo-menu/` | Saved. Full site mirroring edlow.com: About (story, team, locations, related links), Experience & Innovation, Services + 7, News + 7, Contact |
 | C2 · Services rail: same as above, with the seven services along the top edge | `/c2-services-rail/` | Full site, alternative navigation |
-| C3: the chosen logo-menu direction, refined. Full-screen menu, Fraunces italic headlines, on-this-page route, live Washington clock. Round 2: inner-page headers with an at-a-glance column, sticky section bars (About pages, all 7 services, Experience), numbered firsts, two-column team, magazine-style News, previous/next links | `/c3/` | **Current direction.** Full site, same pages as C2 |
+| C3: the chosen logo-menu direction, refined. Full-screen menu, Fraunces italic headlines, on-this-page route, live Washington clock. Round 2: inner-page headers with an at-a-glance column, sticky section bars (About pages, all 7 services, Experience), numbered firsts, two-column team, magazine-style News, previous/next links | `/c3/` | Saved. Full site, same pages as C2 |
 | C3 v1: C3 as first published, before the inner-page round | `/c3-v1/` | Saved (frozen copy) |
 
 ## What's in it

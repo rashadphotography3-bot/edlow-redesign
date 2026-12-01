@@ -268,6 +268,29 @@
   </div>
 </section>
 
+<!-- Footprint: the interactive globe from Concept C -->
+<section class="footprint dark grain" id="footprint">
+  <div class="wrap">
+    <div class="fp-head">
+      <div>
+        <p class="eyebrow rv">Footprint</p>
+        <h2 class="rv" style="--d:.06s">Nearly seven decades, <em class="s">on every continent.</em></h2>
+      </div>
+      <p class="lede rv" style="--d:.12s">Select a place to see what Edlow International did there.</p>
+    </div>
+    <div class="fp-grid">
+      <div class="fp-globe rv">
+        <canvas id="fp-globe" role="img" aria-label="Globe showing places from Edlow International’s history" data-nodes="[[&quot;Washington, D.C.&quot;,&quot;Headquarters, 1828 L Street NW. Edlow International was founded here in 1969.&quot;,38.9,-77.04],[&quot;Sweden&quot;,&quot;The first spent-fuel cask built by private industry, for AB Atomenergi. The 2025 NEA keynote, Stockholm.&quot;,59.33,18.07],[&quot;Geneva&quot;,&quot;The 1958 Atoms for Peace conference, where the first spent-fuel cask order took shape.&quot;,46.2,6.14],[&quot;France&quot;,&quot;The first export of U.S. natural uranium to France for enrichment.&quot;,48.86,2.35],[&quot;Russia&quot;,&quot;The first export of U.S. natural uranium to Russia for enrichment, and transport services from Russia.&quot;,59.94,30.31],[&quot;Europe&quot;,&quot;Director of European Activities.&quot;,48.21,16.37],[&quot;Tarapur, India&quot;,&quot;The first nuclear sale and shipment that required a U.S. presidential executive order.&quot;,19.83,72.68],[&quot;China&quot;,&quot;The first U.S. sale and export of nuclear transport packages to the People’s Republic of China.&quot;,39.9,116.4],[&quot;Greece&quot;,&quot;Critical return of U.S.-origin research reactor fuel.&quot;,37.98,23.73],[&quot;Colombia&quot;,&quot;Critical return of U.S.-origin research reactor fuel.&quot;,4.71,-74.07],[&quot;Chile&quot;,&quot;Critical return of U.S.-origin research reactor fuel.&quot;,-33.45,-70.67],[&quot;South America&quot;,&quot;Representative for South American activities, Buenos Aires.&quot;,-34.6,-58.38],[&quot;South Africa&quot;,&quot;Spent-fuel casks designed, built and delivered.&quot;,-26.2,28.05],[&quot;Antarctica&quot;,&quot;Spent-fuel casks delivered, even to Antarctica.&quot;,-77.85,166.67]]"></canvas>
+        <div class="fp-hud" aria-hidden="true"><span class="fp-tl">Edlow International · Footprint</span><span class="fp-br">Now showing<b id="fp-name">Washington, D.C.</b></span></div>
+      </div>
+      <div class="rv" style="--d:.1s">
+        <ul class="fp-nodes" id="fp-nodes" aria-label="Places"></ul>
+        <p class="fp-note">Every place is drawn from Edlow International’s own history and services.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- Team -->
 <section class="team" id="team">
   <div class="wrap">
@@ -298,11 +321,10 @@
     <div>
       <p class="eyebrow rv" style="color:var(--gold)">Contact</p>
       <h2 class="rv" style="--d:.06s">Let's plan your <em class="s" style="color:var(--gold)">next shipment.</em></h2>
-      <p class="lede rv" style="--d:.12s;color:var(--od-muted)">To learn more about our services, contact Marilena Conde in our Washington, D.C. office or send us a message.</p>
+      <p class="lede rv" style="--d:.12s;color:var(--od-muted)">To learn more about our services, contact our Washington, D.C. office or send us a message.</p>
       <dl class="dl rv" style="--d:.18s">
         <div><dt>Office</dt><dd>1828 L Street NW, Suite 404<br>Washington, DC 20036, USA</dd></div>
         <div><dt>Phone</dt><dd><a href="tel:+12024834959">+1 202-483-4959</a></dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:mconde@edlow.com">mconde@edlow.com</a></dd></div>
         <div><dt>Fax</dt><dd>+1 202-483-4840</dd></div>
       </dl>
     </div>
@@ -314,7 +336,7 @@
       <div class="f full sel"><select id="sv" name="service"><option>General inquiry</option><option>Front-end transportation</option><option>Back-end / spent fuel</option><option>Licensing &amp; regulatory</option><option>Specialized equipment</option><option>Research &amp; industrial isotopes</option><option>Transport services from Russia</option></select><label for="sv">Service of interest</label></div>
       <div class="f full"><textarea id="ms" name="message" placeholder=" "></textarea><label for="ms">How can we help?</label></div>
       <button class="btn btn-gold" type="submit">Send message <span class="arr">→</span></button>
-      <p class="fine">We usually reply within one business day.</p>
+      <p class="fine">Messages go to our Washington, D.C. office.</p>
       <div class="sent" role="status"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" style="margin:0 auto"><circle cx="28" cy="28" r="27" style="stroke:var(--gold)" stroke-opacity=".4"/><path d="M18 28.5l7 7 13-14" style="stroke:var(--gold)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Thank you.</b><p>A member of our team will be in touch shortly.</p></div>
     </form>
   </div>
@@ -330,7 +352,7 @@
       </div>
       <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="history/">Our story</a></li><li><a href="#team">Team</a></li><li><a href="news/">News &amp; events</a></li></ul></div>
       <div><h4>Services</h4><ul><li><a href="services/front-end-transportation/">Front-end transportation</a></li><li><a href="services/back-end-transportation/">Back-end transportation</a></li><li><a href="services/licensing-regulatory/">Licensing &amp; regulatory</a></li><li><a href="services/specialized-equipment/">Specialized equipment</a></li><li><a href="services/research-industrial-isotopes/">Research &amp; industrial isotopes</a></li><li><a href="services/foreign-spent-fuel-returns/">Foreign spent fuel returns</a></li><li><a href="services/transport-services-russia/">Transport services from Russia</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li>1828 L Street NW, Suite 404</li><li>Washington, DC 20036</li><li><a href="tel:+12024834959">+1 202-483-4959</a></li><li><a href="mailto:mconde@edlow.com">mconde@edlow.com</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>1828 L Street NW, Suite 404</li><li>Washington, DC 20036</li><li><a href="tel:+12024834959">+1 202-483-4959</a></li><li>Fax +1 202-483-4840</li></ul></div>
     </div>
     <div class="word" aria-hidden="true">Edlow</div>
     <div class="foot-bottom"><span>© 2026 Edlow International Company</span><span>Washington, D.C., USA</span></div>

@@ -144,7 +144,7 @@ end
 
 def c3_versions(v, up)
   root = up + '../'
-  links = [['C3', 'c3/', 'c3'], ['C3 v1', 'c3-v1/', nil], ['C2 menu', 'c2-logo-menu/', nil], ['C2 rail', 'c2-services-rail/', nil], ['C', 'concept-edlow/', nil], ['B', 'concept-defense/', nil], ['A', '', nil]]
+  links = [['C3', 'c3/', 'c3'], ['C3 v1', 'c3-v1/', nil], ['C2 menu', 'c2-logo-menu/', nil], ['C2 rail', 'c2-services-rail/', nil], ['C', 'concept-edlow/', nil], ['B', 'concept-defense/', nil], ['A', '', nil], ['A v1', 'a-v1/', nil]]
   inner = links.map { |t, href, k| %Q{<a href="#{root}#{href}"#{k == v[:key] ? ' aria-current="page"' : ''}>#{t}</a>} }.join
   %Q{<nav class="versions" aria-label="Saved design versions"><b>Versions</b>#{inner}</nav>}
 end

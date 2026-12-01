@@ -124,4 +124,40 @@ function draw(t){
  requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
 }
+/* Footprint globe (from Concept C): places from Edlow's own history; select one to turn the globe to it */
+const fcv=document.getElementById('fp-globe');
+if(fcv){
+const N=JSON.parse(fcv.dataset.nodes),ul=document.getElementById('fp-nodes'),gname=document.getElementById('fp-name'),sec=fcv.closest('section');
+N.forEach((n,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" aria-pressed="${i===0}"><span class="fp-dot"></span><span><b>${n[0]}</b><span>${n[1]}</span></span></button>`;li.firstChild.onclick=()=>focusNode(i,true);ul.appendChild(li)});
+const F={};const readF=()=>{const st=getComputedStyle(sec),v=k=>st.getPropertyValue(k).trim();F.acc=v('--accent-rgb')||'227,171,76';F.fg=v('--on-ink-rgb')||'255,255,255'};readF();
+const prevRetheme=window.edlowRetheme;window.edlowRetheme=()=>{prevRetheme&&prevRetheme();readF()};
+const ctx=fcv.getContext('2d');let W,R,dpr;
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);const r=fcv.getBoundingClientRect();W=r.width;fcv.width=W*dpr;fcv.height=W*dpr;R=W*.44};size();addEventListener('resize',size);
+const rad=Math.PI/180,ll=(la,lo)=>[Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad),Math.cos(la*rad)*Math.cos(lo*rad)];
+const pts=[];for(let i=0;i<2200;i++){const y=1-2*(i+.5)/2200,r=Math.sqrt(1-y*y),t=i*2.39996;pts.push([r*Math.sin(t),y,r*Math.cos(t)])}
+const arcs=N.slice(1).map((n,k)=>{const A=ll(N[0][2],N[0][3]),B=ll(n[2],n[3]);const d=Math.acos(Math.max(-1,Math.min(1,A[0]*B[0]+A[1]*B[1]+A[2]*B[2])));const a=[];for(let s=0;s<=64;s++){const t=s/64,sa=Math.sin((1-t)*d)/Math.sin(d),sb=Math.sin(t*d)/Math.sin(d),h=1+.2*d/Math.PI*2*Math.sin(Math.PI*t);a.push([(sa*A[0]+sb*B[0])*h,(sa*A[1]+sb*B[1])*h,(sa*A[2]+sb*B[2])*h])}return{a,i:k+1,off:k*.29%1}});
+let rot=77*rad,tilt=.5,tRot=rot,tTilt=tilt,active=0,auto=true,vis=false,lastAuto=performance.now();
+const P=([x,y,z])=>{const ca=Math.cos(rot),sa=Math.sin(rot);let X=x*ca+z*sa,Z=-x*sa+z*ca;const ct=Math.cos(tilt),st=Math.sin(tilt);const Y=y*ct-Z*st;Z=y*st+Z*ct;return[W/2+X*R,W/2-Y*R,Z]};
+function focusNode(i,user){active=i;if(user)auto=false;const n=N[i];tRot=-n[3]*rad;tTilt=Math.max(-1.1,Math.min(1.1,n[2]*rad*.85));[...ul.children].forEach((li,j)=>li.firstChild.setAttribute('aria-pressed',j===i));gname.textContent=n[0]}
+focusNode(0);
+new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)size()}).observe(fcv);
+function draw(t){requestAnimationFrame(draw);if(!vis)return;
+ if(auto&&!reduce&&t-lastAuto>3800){lastAuto=t;focusNode((active+1)%N.length)}
+ const dr=((tRot-rot+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;rot+=dr*.05;tilt+=(tTilt-tilt)*.05;
+ const fg=F.fg,ac=F.acc;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,W);
+ ctx.strokeStyle=`rgba(${fg},.14)`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(W/2,W/2,R,0,7);ctx.stroke();
+ ctx.strokeStyle=`rgba(${fg},.05)`;for(const k of [.55,.8]){ctx.beginPath();ctx.arc(W/2,W/2,R*k,0,7);ctx.stroke()}
+ for(const p of pts){const[x,y,z]=P(p);if(z<0)continue;ctx.fillStyle=`rgba(${fg},${.06+.5*z*z})`;const s=.8+z*1.1;ctx.fillRect(x-s/2,y-s/2,s,s)}
+ for(const r of arcs){const pr=r.a.map(P),on=r.i===active;ctx.lineWidth=on?1.6:1;ctx.strokeStyle=on?`rgba(${ac},.95)`:`rgba(${fg},.13)`;ctx.beginPath();let pen=false;for(const q of pr){if(q[2]>-.02){pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true}else pen=false}ctx.stroke();
+  if(!reduce){const q=pr[Math.floor((((t*.00012)+r.off)%1)*64)];if(q&&q[2]>0){ctx.fillStyle=on?`rgb(${ac})`:`rgba(${fg},.75)`;ctx.fillRect(q[0]-1.2,q[1]-1.2,2.4,2.4)}}}
+ N.forEach((n,i)=>{const[x,y,z]=P(ll(n[2],n[3]));if(z<0)return;const on=i===active;
+  ctx.fillStyle=on?`rgb(${ac})`:`rgb(${fg})`;ctx.fillRect(x-(on?3:2),y-(on?3:2),on?6:4,on?6:4);
+  if(on){const s=14+6*Math.sin(t/300);ctx.strokeStyle=`rgba(${ac},.85)`;ctx.lineWidth=1;ctx.beginPath();
+   ctx.moveTo(x-s,y-s+5);ctx.lineTo(x-s,y-s);ctx.lineTo(x-s+5,y-s);ctx.moveTo(x+s-5,y-s);ctx.lineTo(x+s,y-s);ctx.lineTo(x+s,y-s+5);
+   ctx.moveTo(x+s,y+s-5);ctx.lineTo(x+s,y+s);ctx.lineTo(x+s-5,y+s);ctx.moveTo(x-s+5,y+s);ctx.lineTo(x-s,y+s);ctx.lineTo(x-s,y+s-5);ctx.stroke();
+   ctx.font='500 11px "Geist Mono",monospace';ctx.fillStyle=`rgb(${ac})`;ctx.fillText(n[0].toUpperCase(),x+s+8,y+4)}});
+}
+requestAnimationFrame(draw);
+}
 })();
